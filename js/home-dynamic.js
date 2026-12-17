@@ -152,7 +152,7 @@
       $("scoreLine").hidden = false;
       $("scoreNum").textContent = score;
       $("scoreFill").style.width = score + "%";
-      $("scoreFill").style.background = score >= 80 ? "var(--acid)" : score >= 55 ? "#ffcf5c" : "var(--signal)";
+      $("scoreFill").style.background = score >= 80 ? "#d6b25e" : score >= 55 ? "#e3c07a" : "#e08a6d";
       $("scoreVerdict").textContent =
         score >= 80 ? "Solid surface hygiene" :
         score >= 55 ? "Gaps an attacker would note" : "Exposed — fix the red lines first";
@@ -209,17 +209,17 @@
     const score = l * i * e;
     $("riskScore").textContent = score;
     let band, bg, advice;
-    if (score >= 75) { band = "Fix now"; bg = "var(--signal)";
+    if (score >= 75) { band = "Fix now"; bg = "#e08a6d";
       advice = "Drop the queue. This is the kind of finding that becomes an incident report — patch, mitigate or take it offline this week, and verify the fix."; }
     else if (score >= 40) { band = "This sprint"; bg = "#ffcf5c";
       advice = "Real risk, manageable window. Put it in the current sprint with an owner and a date, and add a compensating control until it ships."; }
-    else if (score >= 15) { band = "Schedule it"; bg = "var(--acid)";
+    else if (score >= 15) { band = "Schedule it"; bg = "#d6b25e";
       advice = "Worth fixing, not worth panicking over. Schedule it in the next cycle and track it so it doesn’t quietly age into a bigger problem."; }
     else { band = "Accept & monitor"; bg = "#fff";
       advice = "Low priority. Document the decision, keep an eye on exploit activity, and revisit if likelihood or impact changes."; }
     const bandEl = $("riskBand");
     bandEl.textContent = band; bandEl.style.background = bg;
-    bandEl.style.color = bg === "var(--signal)" ? "#fff" : "var(--ink)";
+    bandEl.style.color = bg === "#e08a6d" ? "#fff" : "var(--ink)";
     $("riskAdvice").textContent = advice;
   }
   if ($("likelihood")) {
