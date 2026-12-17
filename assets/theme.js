@@ -37,6 +37,37 @@
       tick(); setInterval(tick, 1000);
     }
 
+    /* ---------- black / white mode toggle ---------- */
+    function currentTheme() {
+      return document.documentElement.getAttribute("data-kx-theme") === "light"
+        ? "light" : "dark";
+    }
+    function applyTheme(mode, save) {
+      document.documentElement.setAttribute("data-kx-theme", mode);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", mode === "light" ? "#ffffff" : "#000000");
+      if (save) { try { localStorage.setItem("kryphex-theme", mode); } catch (_) {} }
+      var btn = document.getElementById("kx-theme-btn");
+      if (btn) {
+        btn.querySelector(".kx-theme-label").textContent =
+          mode === "light" ? "Black mode" : "White mode";
+        btn.setAttribute("aria-pressed", String(mode === "light"));
+        btn.setAttribute("aria-label",
+          mode === "light" ? "Switch to black mode" : "Switch to white mode");
+      }
+    }
+    var themeBtn = document.createElement("button");
+    themeBtn.id = "kx-theme-btn";
+    themeBtn.type = "button";
+    themeBtn.innerHTML = '<span class="kx-swatch" aria-hidden="true"></span>' +
+      '<span class="kx-theme-label">White mode</span>';
+    if (header) header.appendChild(themeBtn);
+    else { themeBtn.classList.add("kx-floating"); document.body.appendChild(themeBtn); }
+    themeBtn.addEventListener("click", function () {
+      applyTheme(currentTheme() === "light" ? "dark" : "light", true);
+    });
+    applyTheme(currentTheme(), false);
+
     /* ---------- active nav ---------- */
     var here = location.pathname.replace(/\/$/, "/index.html");
     document.querySelectorAll("nav a, #nav-links a").forEach(function (a) {

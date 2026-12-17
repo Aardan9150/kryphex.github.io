@@ -222,3 +222,97 @@ body.kx-leaving{opacity:.35;transition:opacity .18s ease}
 .auth-name{color:var(--kx-bone) !important}
 .ghost-btn{background:transparent !important;border:1px solid var(--kx-line-strong) !important;color:var(--kx-bone) !important;border-radius:2px !important}
 .calendly-inline-wrap{border:1px solid var(--kx-line) !important;border-radius:3px !important;background:#fff}
+
+/* ============================================================
+   WHITE MODE — html[data-kx-theme="light"]
+   Pure white, black ink, deeper gold for contrast.
+   Terminals/scanner output stay black in both modes.
+   ============================================================ */
+html[data-kx-theme="light"]{
+  --kx-bg:#ffffff; --kx-bg2:#f7f7f4; --kx-panel:#ffffff; --kx-panel2:#f4f4f0;
+  --kx-bone:#0a0a0a; --kx-bone-dim:#33332f; --kx-muted:#6d6d66;
+  --kx-brass:#96742a; --kx-brass-soft:rgba(150,116,42,.5);
+  --kx-line:rgba(10,10,10,.14); --kx-line-strong:rgba(10,10,10,.32);
+}
+html[data-kx-theme="light"] body{
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(214,178,94,.14), transparent 60%),
+    #ffffff !important;
+  color:#0a0a0a !important;
+}
+html[data-kx-theme="light"] header,
+html[data-kx-theme="light"] .header,
+html[data-kx-theme="light"] .hamburger-header{background:rgba(255,255,255,.92) !important}
+html[data-kx-theme="light"] header img[src*="logo"],
+html[data-kx-theme="light"] .logo img{filter:brightness(0)}
+html[data-kx-theme="light"] body.hamburger-mode #nav-links{
+  background:#ffffff !important;box-shadow:0 30px 60px rgba(0,0,0,.16) !important}
+html[data-kx-theme="light"] .card,
+html[data-kx-theme="light"] .elite-card,
+html[data-kx-theme="light"] [class*="-card"],
+html[data-kx-theme="light"] .panel,
+html[data-kx-theme="light"] .page,
+html[data-kx-theme="light"] .side,
+html[data-kx-theme="light"] .sidebar{
+  background:linear-gradient(180deg,#ffffff,#f7f7f4) !important}
+html[data-kx-theme="light"] input,
+html[data-kx-theme="light"] textarea,
+html[data-kx-theme="light"] select{background:#ffffff !important;color:#0a0a0a !important}
+html[data-kx-theme="light"] code,
+html[data-kx-theme="light"] pre{background:#f4f4f0;color:#26261f}
+html[data-kx-theme="light"] .meta{background:#f7f7f4 !important}
+html[data-kx-theme="light"] .auth-action{background:#f7f7f4 !important}
+html[data-kx-theme="light"] .auth-dropdown{box-shadow:0 30px 60px rgba(0,0,0,.18) !important}
+html[data-kx-theme="light"] .btn,
+html[data-kx-theme="light"] .btn-nav,
+html[data-kx-theme="light"] .btn-primary,
+html[data-kx-theme="light"] button[type="submit"]{
+  background:#0a0a0a !important;color:#f4f1e8 !important;border-color:#0a0a0a !important}
+html[data-kx-theme="light"] .btn:hover,
+html[data-kx-theme="light"] .btn-primary:hover{background:#26261f !important}
+html[data-kx-theme="light"] footer,
+html[data-kx-theme="light"] .index-footer{background:#f7f7f4 !important}
+html[data-kx-theme="light"] #kx-overlay{background:rgba(240,240,236,.72)}
+html[data-kx-theme="light"] #kx-box{box-shadow:0 40px 90px rgba(0,0,0,.22)}
+html[data-kx-theme="light"] #kx-palette-btn{box-shadow:0 16px 40px rgba(0,0,0,.16)}
+html[data-kx-theme="light"] .hero-highlights div{background:rgba(255,255,255,.7) !important}
+
+/* homepage in white mode */
+html[data-kx-theme="light"] .ticker{background:#0a0a0a;color:#a3a39c}
+html[data-kx-theme="light"] .lede,
+html[data-kx-theme="light"] .sec-sub,
+html[data-kx-theme="light"] .svc-panel p,
+html[data-kx-theme="light"] .step p,
+html[data-kx-theme="light"] .note p,
+html[data-kx-theme="light"] .verdict p,
+html[data-kx-theme="light"] .final p{color:#33332f !important}
+html[data-kx-theme="light"] .dossier{background:#ffffff;border-color:rgba(10,10,10,.25)}
+html[data-kx-theme="light"] .dossier-body{color:#26261f}
+html[data-kx-theme="light"] .dark,
+html[data-kx-theme="light"] .final{background:#f7f7f4}
+html[data-kx-theme="light"] .feed-table,
+html[data-kx-theme="light"] .verdict,
+html[data-kx-theme="light"] .note{background:#ffffff}
+html[data-kx-theme="light"] .feed-row{color:#26261f}
+html[data-kx-theme="light"] .notes{background:rgba(10,10,10,.14)}
+html[data-kx-theme="light"] .svc{border-color:rgba(10,10,10,.25)}
+html[data-kx-theme="light"] .svc-panel ul{color:#26261f}
+html[data-kx-theme="light"] .chip{color:#33332f;border-color:rgba(10,10,10,.32)}
+html[data-kx-theme="light"] .chip[aria-pressed="true"]{background:#0a0a0a;color:#f4f1e8;border-color:#0a0a0a}
+html[data-kx-theme="light"] .foot p{color:#55554e}
+
+/* theme toggle button */
+#kx-theme-btn{
+  display:inline-flex;align-items:center;gap:8px;background:transparent;
+  color:var(--kx-bone-dim);border:1px solid var(--kx-line-strong);border-radius:999px;
+  padding:8px 14px;font:600 12.5px 'Archivo',sans-serif;letter-spacing:.04em;cursor:pointer;
+  white-space:nowrap;
+}
+#kx-theme-btn:hover{border-color:var(--kx-brass);color:var(--kx-bone)}
+#kx-theme-btn .kx-swatch{width:12px;height:12px;border-radius:50%;
+  border:1.5px solid var(--kx-bone-dim);
+  background:linear-gradient(90deg,#000 50%,#fff 50%)}
+#kx-theme-btn.kx-floating{position:fixed;top:16px;right:16px;z-index:3900;
+  background:var(--kx-panel2);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+html[data-kx-theme="light"] #kx-theme-btn.kx-floating{box-shadow:0 12px 32px rgba(0,0,0,.14)}
+body{transition:background-color .35s ease,color .35s ease}
