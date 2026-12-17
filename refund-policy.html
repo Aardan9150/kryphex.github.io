@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Refund Policy</title>
@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
 </head>
 <body class="elite-ui page-refund-policy">
 <header>
@@ -21,39 +22,46 @@
   <div id="authArea" class="header-auth"></div>
 </header>
 
+<main>
 <section class="hero">
-  <h2>Refund Policy</h2>
+  <h1>Refund Policy</h1>
+  <p class="kx-lede">When consultation fees and service engagements are — and are not — refundable.</p>
 </section>
 
 <section>
 <div class="container">
-<div class="card">
+<article class="card kx-panel" aria-label="Refund Policy">
+<nav aria-label="On this page"><h2>On this page</h2><ul class="kx-list"><li><a href="#consultation-fees">Consultation Fees</a></li><li><a href="#service-engagements">Service Engagements</a></li><li><a href="#exceptions">Exceptions</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 
-<h3>Consultation Fees</h3>
+
+<h2 id="consultation-fees">Consultation Fees</h2>
 <p>
 Consultation fees are non-refundable once the session has been delivered.
 </p>
 
-<h3>Service Engagements</h3>
+<h2 id="service-engagements">Service Engagements</h2>
 <p>
 For enterprise contracts, refund eligibility depends on the signed service agreement.
 </p>
 
-<h3>Exceptions</h3>
+<h2 id="exceptions">Exceptions</h2>
 <p>
 Refunds may be issued in case of duplicate payment or technical billing errors.
 </p>
 
-<h3>Contact</h3>
-<p>Email: contact.kryphex@gmail.com</p>
+<h2 id="contact">Contact</h2>
+<p>Email: <a href="mailto:contact.kryphex@gmail.com">contact.kryphex@gmail.com</a></p>
 
-</div>
+</article>
+<nav class="kx-actions" aria-label="Legal pages"><a class="btn" href="privacy-policy.html">Privacy Policy</a><a class="btn" href="terms.html">Terms &amp; Conditions</a><a class="btn" href="refund-policy.html">Refund Policy</a><a class="btn" href="disclaimer.html">Disclaimer</a></nav>
 </div>
 </section>
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/auth.js"></script>
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>
 

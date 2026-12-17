@@ -1,48 +1,64 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Resources</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-  <meta name="description" content="Kryphex | Resources — Kryphex cybersecurity: penetration testing, cloud security and threat intelligence.">
+  <meta name="description" content="Kryphex resources: security insights, free tools, service guides and an AI exposure self-check for technical and leadership teams.">
   <meta name="theme-color" content="#000000">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
 </head>
 <body class="subpage-layout elite-ui page-resources">
 
 <header>
-  <h1>
-    <a href="home.html" style="display:flex; align-items:center;">
-      <img src="logo.svg" alt="Kryphex Logo" style="height:28px;">
-    </a>
-  </h1>
-  <nav id="nav-links">
+  <div class="logo"><a href="home.html" style="display:flex; align-items:center;" aria-label="Kryphex home"><img src="logo.svg" alt="" width="120" height="28"></a></div>
+  <nav id="nav-links" aria-label="Primary">
     <a href="platform.html">Platform</a>
     <a href="security.html">Security</a>
-    <a href="resources.html" class="active">Resources</a>
+    <a href="resources.html" class="active" aria-current="page">Resources</a>
     <a href="pricing.html">Pricing</a>
     <a href="home.html">Home</a>
   </nav>
   <div id="authArea" class="header-auth"></div>
 </header>
+<main id="main">
 
-<section class="hero">
-  <h2>Resources</h2>
-  <p>Security insights, implementation guides, and practical references for technical teams.</p>
+<section class="hero" aria-labelledby="resources-title">
+  <p class="eyebrow">Resources</p>
+  <h1 id="resources-title">Useful before you ever talk to us.</h1>
+  <p class="kx-lede">Guides, tools and checks your team can use today — the same thinking we bring to engagements, published openly.</p>
 </section>
 
-<section>
+<section aria-labelledby="resource-library-title">
   <div class="container">
-    <div class="card">
-      <h3>Knowledge Library</h3>
-      <p>Use these resources to align leadership, engineering, and operations on measurable security outcomes.</p>
+    <h2 id="resource-library-title">The library</h2>
+    <div class="kx-grid">
+      <article class="kx-panel"><h3><a href="insights.html">Security insights</a></h3><p>Research and strategy writing, starting with why perimeter-only defence fails against cloud and remote work.</p></article>
+      <article class="kx-panel"><h3><a href="tools/">Free security tools</a></h3><p>Hashing, JWT decoding, password checks, IP lookup and other utilities that run in your browser.</p></article>
+      <article class="kx-panel"><h3><a href="ai-security.html">AI exposure self-check</a></h3><p>A 60-second assessment of how exposed your chatbot or AI agent is to prompt injection and data leakage.</p></article>
+      <article class="kx-panel"><h3><a href="case-studies.html">Engagement scenarios</a></h3><p>Illustrative situations we are built for — API exposure, cloud misconfiguration, sensitive-data protection — and how we would approach each.</p></article>
     </div>
   </div>
 </section>
 
+<section aria-labelledby="reading-paths-title">
+  <div class="container">
+    <h2 id="reading-paths-title">Reading paths</h2>
+    <div class="kx-grid">
+      <article class="kx-panel"><h3>For engineering teams</h3><ul class="kx-list"><li><a href="penetration-testing.html">Penetration testing</a> — what gets tested and how findings are proven</li><li><a href="cloud-security.html">Cloud security</a> — posture, identity and segmentation</li><li><a href="tools/">Tools</a> — checks you can run during development</li></ul></article>
+      <article class="kx-panel"><h3>For leadership</h3><ul class="kx-list"><li><a href="insights.html">Insights</a> — strategy in plain language</li><li><a href="pricing.html">Pricing</a> — the ₹2,999 consultation and how quotes are built</li><li><a href="about.html">About Kryphex</a> — principles and methodology</li></ul></article>
+      <article class="kx-panel"><h3>For AI product teams</h3><ul class="kx-list"><li><a href="ai-security.html">AI &amp; LLM security</a> — prompt injection, leakage and agent abuse</li><li><a href="threat-intelligence.html">Threat intelligence</a> — what attackers are exploiting now</li><li><a href="consultation.html">Consultation</a> — scope a test of your own AI system</li></ul></article>
+    </div>
+    <p class="kx-note">Nothing here requires an account. When a resource raises a question about your own environment, the consultation is the fastest way to a scoped answer.</p>
+    <div class="kx-actions"><a class="btn" href="consultation.html">Book a consultation — ₹2,999</a></div>
+  </div>
+</section>
+
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/auth.js"></script>
 <script>
@@ -50,6 +66,7 @@ protectPage("/auth/login.html");
 </script>
 
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>
 

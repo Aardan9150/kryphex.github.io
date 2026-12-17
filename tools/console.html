@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   
 <head>
@@ -39,6 +39,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/enhance.css">
 </head>
 <body class="tools-console-page hamburger-mode elite-ui page-tools-console">
 <header>
@@ -64,6 +65,8 @@
 <script src="../js/auth.js"></script>
 
 <script>
+const escHtml = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
 const supabaseClient = supabase.createClient(
   "https://xvtnnszvfbirixppbdtl.supabase.co",
   "sb_publishable_pQJ3E0t7j34sImItSqxn6Q_jLBGuasq"
@@ -108,9 +111,9 @@ async function loadConsultations() {
   <div class="request-card">
 
     <div class="request-header">
-      <div class="request-service">${item.service}</div>
-      <div class="request-status ${item.status.toLowerCase()}">
-        ${item.status}
+      <div class="request-service">${escHtml(item.service)}</div>
+      <div class="request-status ${escHtml(String(item.status||"").toLowerCase())}">
+        ${escHtml(item.status)}
       </div>
     </div>
 
@@ -119,7 +122,7 @@ async function loadConsultations() {
     </div>
 
     <div class="request-message">
-      ${item.message}
+      ${escHtml(item.message)}
     </div>
 
   </div>
@@ -153,8 +156,8 @@ async function logout() {
     <h2>Kryphex Console</h2>
     <a href="console.html">Dashboard</a>
     <a href="../admin/dashboard.html">Admin Panel</a>
-    <a href="history.html">Threat Feed</a>
-    <a href="my-consultations.html">Monitoring</a>
+    <a href="history.html">Scan History</a>
+    <a href="my-consultations.html">My Consultations</a>
     <a href="history.html">Scan History</a>
     <a href="javascript:void(0)" onclick="logout()">Logout</a>
     
@@ -166,14 +169,21 @@ async function logout() {
 
   <div class="dashboard-content">
     <h2>My Consultation Requests</h2>
-    <div id="consultList"></div>
+    <p class="kx-lede">Your consultation requests and their current status, loaded from your Kryphex account.</p>
+    <p>Each request shows the service you asked about, when you sent it, and where it stands. New requests start as pending and update as we review them. If this list is empty, you have not sent a request yet.</p>
+    <div id="consultList" aria-live="polite"></div>
+    <div class="kx-actions"><a class="btn" href="../consultation.html">New consultation request</a><a class="btn-outline" href="my-consultations.html">My consultations</a><a class="btn-outline" href="history.html">Scan history</a></div>
 
     <hr style="margin:40px 0;">
 
-    <h2>Enterprise Security Console</h2>
-    <p>System Status: Operational</p>
-    <p>Threat Intelligence: Active</p>
-    <p>Firewall Monitoring: Enabled</p>
+    <h2>Your Kryphex account</h2>
+    <p>This console shows only your own data. It does not monitor your network, firewall or systems — Kryphex does not claim live monitoring it is not performing. If an engagement includes monitoring, its scope and reporting will be agreed with you directly.</p>
+    <div class="kx-grid">
+      <div class="kx-panel"><h3>Consultations</h3><p>Requests you have sent and their status, newest first.</p></div>
+      <div class="kx-panel"><h3>Scan history</h3><p>Saved scan results attached to your account, if any.</p><div class="kx-actions"><a class="btn-outline" href="history.html">View scan history</a></div></div>
+      <div class="kx-panel"><h3>Free toolkit</h3><p>Browser-based utilities that need no account.</p><div class="kx-actions"><a class="btn-outline" href="index.html">Open tools</a></div></div>
+    </div>
+    <p class="kx-note">Privacy: this page requires sign-in and loads your requests from Kryphex's Supabase backend, filtered to your account. Sign out from the sidebar when you are done, especially on a shared device.</p>
   </div>
 
 </div>
@@ -190,6 +200,7 @@ function toggleMenu() {
 </script>
 
 <script src="../assets/theme.js" defer></script>
+  <script src="../assets/enhance.js" defer></script>
 </body>
 </html>
 

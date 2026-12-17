@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Disclaimer</title>
@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
 </head>
 <body class="elite-ui page-disclaimer">
 <header>
@@ -21,30 +22,37 @@
   <div id="authArea" class="header-auth"></div>
 </header>
 
+<main>
 <section class="hero">
-  <h2>Disclaimer</h2>
+  <h1>Disclaimer</h1>
+  <p class="kx-lede">Please read this before relying on information published on the Kryphex website.</p>
 </section>
 
 <section>
 <div class="container">
-<div class="card">
+<article class="card kx-panel" aria-label="Disclaimer">
+<h2>General information only</h2>
 
 <p>
 Information provided on this website is for general informational purposes only.
 While we strive for accuracy, Kryphex makes no guarantees regarding completeness or reliability.
 </p>
 
+<h2>Results vary</h2>
 <p>
 Cybersecurity results may vary depending on infrastructure and implementation.
 </p>
 
-</div>
+</article>
+<nav class="kx-actions" aria-label="Legal pages"><a class="btn" href="privacy-policy.html">Privacy Policy</a><a class="btn" href="terms.html">Terms &amp; Conditions</a><a class="btn" href="refund-policy.html">Refund Policy</a><a class="btn" href="disclaimer.html">Disclaimer</a></nav>
 </div>
 </section>
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/auth.js"></script>
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>
 

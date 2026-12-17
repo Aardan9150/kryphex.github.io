@@ -1,15 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Penetration Testing</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-  <meta name="description" content="Kryphex | Penetration Testing — Kryphex cybersecurity: penetration testing, cloud security and threat intelligence.">
+  <meta name="description" content="Kryphex penetration testing for web apps, APIs, external attack surface and cloud configuration. AI-assisted coverage, human-verified, evidence-backed findings.">
   <meta name="theme-color" content="#000000">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
 </head>
 <body class="hamburger-mode subpage-layout service-detail-page elite-service-page elite-ui page-penetration-testing">
 
@@ -32,18 +33,21 @@
   <div class="menu-toggle" onclick="toggleMenu()">☰</div>
 </header>
 
+<main id="main">
 <section class="hero elite-hero">
-  <span class="service-hero-badge">Offensive Security Program</span>
-  <h2>Penetration Testing Module</h2>
-  <p>Model engagement scope, estimate effort, and prioritize findings with a structured risk lens.</p>
+  <span class="service-hero-badge">Penetration testing · Web, API, external, cloud</span>
+  <h2>Find the gaps attackers would. Fix them before they do.</h2>
+  <p class="kx-lede">We attack your applications the way a real adversary would — chaining small flaws into real access — then prove every finding with reproducible evidence and rank fixes by exploitability, so your team repairs what matters first.</p>
+  <div class="kx-actions"><a class="btn" href="consultation.html">Book a consultation — ₹2,999</a><a class="btn btn-outline" href="services.html">Compare all eight services</a></div>
 </section>
 
 <section class="service-switcher-wrap">
-  <div class="container service-switcher">
-    <a href="penetration-testing.html" class="active">Penetration Testing</a>
+  <nav class="container service-switcher" aria-label="Related services">
+    <a href="penetration-testing.html" class="active" aria-current="page">Penetration Testing</a>
     <a href="cloud-security.html">Cloud Security</a>
+    <a href="ai-security.html">AI &amp; LLM Security</a>
     <a href="threat-intelligence.html">Threat Intelligence</a>
-  </div>
+  </nav>
 </section>
 
 <section>
@@ -59,8 +63,8 @@
         <label><input type="checkbox" data-hours="10" data-risk="1"> External Attack Surface</label>
         <label><input type="checkbox" data-hours="22" data-risk="4"> Social Engineering</label>
       </div>
-      <button class="btn" onclick="buildScopePlan()">Build Plan</button>
-      <div class="result-panel" id="scopeResult">Select vectors and click Build Plan.</div>
+      <button type="button" class="btn" onclick="buildScopePlan()">Build Plan</button>
+      <div class="result-panel" id="scopeResult" role="status" aria-live="polite">Select vectors and click Build Plan.</div>
     </article>
 
     <article class="card elite-card">
@@ -68,17 +72,17 @@
       <p>Score severity using likelihood, impact, and exploitability.</p>
       <div class="field-grid">
         <label>Likelihood (1-5)
-          <input type="number" id="riskLikelihood" min="1" max="5" value="3">
+          <input type="number" inputmode="numeric" id="riskLikelihood" min="1" max="5" value="3">
         </label>
         <label>Impact (1-5)
-          <input type="number" id="riskImpact" min="1" max="5" value="3">
+          <input type="number" inputmode="numeric" id="riskImpact" min="1" max="5" value="3">
         </label>
         <label>Exploitability (1-5)
-          <input type="number" id="riskExploit" min="1" max="5" value="3">
+          <input type="number" inputmode="numeric" id="riskExploit" min="1" max="5" value="3">
         </label>
       </div>
-      <button class="btn" onclick="calculateRiskMatrix()">Calculate Priority</button>
-      <div class="result-panel" id="riskResult">Priority score will appear here.</div>
+      <button type="button" class="btn" onclick="calculateRiskMatrix()">Calculate Priority</button>
+      <div class="result-panel" id="riskResult" role="status" aria-live="polite">Priority score will appear here.</div>
     </article>
 
     <article class="card elite-card elite-card-wide">
@@ -86,23 +90,26 @@
       <p>Generate a sprint sequence from your current risk profile.</p>
       <div class="field-grid two-col">
         <label>Critical Findings
-          <input type="number" id="critCount" min="0" value="2">
+          <input type="number" inputmode="numeric" id="critCount" min="0" value="2">
         </label>
         <label>High Findings
-          <input type="number" id="highCount" min="0" value="4">
+          <input type="number" inputmode="numeric" id="highCount" min="0" value="4">
         </label>
         <label>Medium Findings
-          <input type="number" id="medCount" min="0" value="7">
+          <input type="number" inputmode="numeric" id="medCount" min="0" value="7">
         </label>
         <label>Engineering Capacity (tickets/week)
-          <input type="number" id="engCap" min="1" value="8">
+          <input type="number" inputmode="numeric" id="engCap" min="1" value="8">
         </label>
       </div>
-      <button class="btn" onclick="buildRemediationPlan()">Generate Sprint Plan</button>
-      <div class="result-panel" id="sprintResult">Plan output pending.</div>
+      <button type="button" class="btn" onclick="buildRemediationPlan()">Generate Sprint Plan</button>
+      <div class="result-panel" id="sprintResult" role="status" aria-live="polite">Plan output pending.</div>
     </article>
   </div>
 </section>
+
+<section><div class="container"><h2>What we test</h2><p class="kx-lede">Authorised, scoped testing of the systems you own or are permitted to test — agreed in writing before a single request is sent.</p><div class="kx-grid"><article class="kx-panel"><h3>Web applications</h3><p>Authentication, session handling, access control, injection and business-logic flaws, tested the way an attacker chains them together.</p></article><article class="kx-panel"><h3>APIs</h3><p>Broken object-level authorisation, excessive data exposure, rate limiting and token handling across REST and GraphQL surfaces.</p></article><article class="kx-panel"><h3>External attack surface</h3><p>Forgotten subdomains, exposed services and edge devices that attackers find before your asset register does.</p></article><article class="kx-panel"><h3>Cloud configuration</h3><p>The identity and network paths that turn one compromised credential into tenant-wide control.</p></article></div></div></section><section><div class="container"><h2>How findings are ranked</h2><p class="kx-lede">A scanner can produce a thousand findings. Value is in knowing which five an attacker would use first.</p><p>Every finding is scored on likelihood, impact and exploitability — the same lens as the calculator above — and reported with reproducible evidence: the request, the response, and what it gives an attacker. No theoretical risks, no inflated severities, no copy-pasted remediation text.</p><ol class="kx-list"><li><strong>Scope.</strong> Targets, windows, rules of engagement and emergency contacts, in writing.</li><li><strong>Test.</strong> Manual testing assisted by AI-generated variants for coverage; a human verifies every finding.</li><li><strong>Report.</strong> Evidence-backed findings with fix guidance your developers can act on.</li><li><strong>Retest.</strong> After fixes, we attack the same paths again and confirm closure.</li></ol></div></section><section><div class="container"><h2>Questions, answered plainly</h2><p class="kx-lede">No sales script. If your question is not here, ask it in the consultation.</p><details><summary>Is this automated scanning?</summary><p>No. Automation assists enumeration and variant generation, but testing decisions and verification are human. That is the difference between a scan report and a penetration test.</p></details><details><summary>Will testing disrupt production?</summary><p>Scope, timing and techniques are agreed first, destructive actions are excluded, and we stop and call you if anything looks fragile.</p></details><details><summary>What do we receive?</summary><p>An evidence-backed report ranked by real-world exploitability, a remediation sequence, and a retest of fixed findings.</p></details></div></section><section><div class="container"><h2>Start with a conversation</h2><p class="kx-lede">Tell us what you ship and what keeps you up at night. The ₹2,999 consultation scopes the test honestly — including telling you if you do not need one yet.</p><p class="kx-note">The interactive tools above are planning aids that run entirely in your browser. They are not an audit, a scan of your systems, or a substitute for testing against your real environment — that is what the engagement itself is for.</p><div class="kx-actions"><a class="btn" href="consultation.html">Book a consultation — ₹2,999</a><a class="btn btn-outline" href="services.html">Compare all eight services</a></div></div></section>
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/auth.js"></script>
@@ -181,6 +188,7 @@ function buildRemediationPlan() {
 </script>
 
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>
 

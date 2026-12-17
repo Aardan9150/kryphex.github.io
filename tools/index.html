@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Security Toolkit</title>
@@ -97,6 +97,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/enhance.css">
 </head>
 <body class="hamburger-mode subpage-layout elite-ui page-tools-index">
 
@@ -121,7 +122,7 @@
 
 <section class="hero">
   <h2>Kryphex Security Toolkit</h2>
-  <p>Practical cybersecurity utilities for awareness and testing.</p>
+  <p class="kx-lede">Practical utilities for everyday security checks — free, no account required, and honest about their limits. Most run entirely in your browser; the one exception says so on its page.</p>
 </section>
 
 <section>
@@ -129,7 +130,7 @@
 
     <div class="card">
       <h3>Password Strength Analyzer</h3>
-      <p class="tool-meta">Score password complexity with instant entropy signals.</p>
+      <p class="tool-meta">Instant complexity rating, with a plain explanation of what it counts and what it cannot see. Runs in your browser.</p>
       <button class="btn"
         onclick="location.href='password-checker.html'">
         Open Tool
@@ -137,8 +138,8 @@
     </div>
 
     <div class="card">
-      <h3>Secure Password Generator</h3>
-      <p class="tool-meta">Generate high-entropy credentials for enterprise usage.</p>
+      <h3>Password Generator</h3>
+      <p class="tool-meta">Random 16-character passwords generated locally. Includes an honest note on when to prefer a password manager.</p>
       <button class="btn"
         onclick="location.href='password-generator.html'">
         Open Tool
@@ -147,7 +148,7 @@
 
     <div class="card">
       <h3>Base64 Encoder / Decoder</h3>
-      <p class="tool-meta">Convert payloads for debugging, transport, and testing flows.</p>
+      <p class="tool-meta">Convert text to and from Base64 for debugging and transport. Encoding, not encryption.</p>
       <button class="btn"
         onclick="location.href='base64-tool.html'">
         Open Tool
@@ -156,7 +157,7 @@
 
     <div class="card">
       <h3>SHA-256 Hash Generator</h3>
-      <p class="tool-meta">Create deterministic hashes for integrity validation checks.</p>
+      <p class="tool-meta">Fingerprint text with SHA-256 for integrity checks, computed in your browser.</p>
       <button class="btn"
         onclick="location.href='hash-generator.html'">
         Open Tool
@@ -165,13 +166,27 @@
 
     <div class="card">
       <h3>Public IP Viewer</h3>
-      <p class="tool-meta">Fetch your current public network edge in one click.</p>
+      <p class="tool-meta">See the public IP your connection presents. Uses a third-party lookup, disclosed on the page.</p>
       <button class="btn"
         onclick="location.href='ip-viewer.html'">
         Open Tool
       </button>
     </div>
 
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h3>More tools</h3>
+    <div class="kx-grid">
+      <div class="kx-panel"><h3>JWT Decoder</h3><p>Read the payload claims inside a JSON Web Token. Decoding only — it does not verify signatures, and the page explains why that matters.</p><div class="kx-actions"><a class="btn" href="jwt-decoder.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>Vulnerability Scan Simulation</h3><p>An illustrative example of a scan report's shape. It makes no network requests and scans nothing — real testing starts with authorisation.</p><div class="kx-actions"><a class="btn" href="vulnerability-sim.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>Toolkit Dashboard</h3><p>All tools with a sidebar for quick switching, plus a privacy summary for each.</p><div class="kx-actions"><a class="btn" href="dashboard.html">Open dashboard</a></div></div>
+      <div class="kx-panel"><h3>Pro Tools</h3><p>Client tooling in preparation. Nothing is published or payable yet, and the page says so plainly.</p><div class="kx-actions"><a class="btn" href="pro-tools.html">Read more</a></div></div>
+      <div class="kx-panel"><h3>Your account</h3><p>Signed-in pages loaded from your Kryphex account: consultation requests and saved scan history.</p><div class="kx-actions"><a class="btn" href="my-consultations.html">My consultations</a><a class="btn-outline" href="history.html">Scan history</a></div></div>
+    </div>
+    <p class="kx-note">These utilities support awareness and quick checks. They do not test your systems — for that, <a href="../consultation.html">book a consultation</a> and we will scope it properly.</p>
   </div>
 </section>
 
@@ -196,6 +211,7 @@ document.addEventListener("click", (event) => {
 </script>
 
 <script src="../assets/theme.js" defer></script>
+  <script src="../assets/enhance.js" defer></script>
 </body>
 </html>
 

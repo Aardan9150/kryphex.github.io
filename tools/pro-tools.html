@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Pro Tools</title>
@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/enhance.css">
 </head>
 <body class="elite-ui page-tools-pro-tools">
 <header>
@@ -30,13 +31,14 @@
 
 <div class="dashboard-content">
   <h2>Pro Tools</h2>
-
-  <p>This section is restricted to paid enterprise clients.</p>
-
-  <button class="btn"
-    onclick="location.href='../payment.html'">
-    Unlock Pro Access
-  </button>
+  <p class="kx-lede">Advanced tooling for client engagements — currently in preparation, not yet published.</p>
+  <p>We would rather show you an honest empty shelf than a locked door with nothing behind it. No pro tools are available to unlock today, and nothing on this page will charge you. When client tooling launches, it will be announced here and tied to an active engagement.</p>
+  <div class="kx-grid">
+    <div class="kx-panel"><h3>What exists today</h3><p>The free toolkit — password tools, Base64, SHA-256, JWT decoding and more — works without an account, and each tool states plainly what it does with your data.</p><div class="kx-actions"><a class="btn" href="index.html">Open the free toolkit</a></div></div>
+    <div class="kx-panel"><h3>Need more than a utility?</h3><p>Real testing of your systems is a service, not a web page. Tell us what you run and we will scope an assessment properly.</p><div class="kx-actions"><a class="btn" href="../consultation.html">Book a consultation</a></div></div>
+  </div>
+  <p class="kx-note">Already a client with an agreed engagement? Your consultation requests and saved scan history live in your account.</p>
+  <div class="kx-actions"><a class="btn-outline" href="my-consultations.html">My consultations</a><a class="btn-outline" href="history.html">Scan history</a><button class="btn-outline" onclick="location.href='../payment.html'">Payment page</button></div>
 </div>
 
 </div>
@@ -44,6 +46,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/auth.js"></script>
 <script src="../assets/theme.js" defer></script>
+  <script src="../assets/enhance.js" defer></script>
 </body>
 </html>
 

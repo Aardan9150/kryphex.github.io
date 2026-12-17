@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | SHA-256 Generator</title>
@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/enhance.css">
 </head>
 <body class="elite-ui page-tools-hash-generator">
 
@@ -24,19 +25,35 @@
 
 <section class="hero">
   <h2>SHA-256 Hash Generator</h2>
+  <p class="kx-lede">Turn any text into its SHA-256 fingerprint — a fixed 64-character hex digest that changes completely if even one character of the input changes.</p>
 </section>
 
 <section>
   <div class="container">
     <div class="card">
-      <input type="text" id="hashInput" placeholder="Enter text">
+      <p><strong>How to use:</strong> type or paste text, then choose <em>Generate Hash</em>. The same input always produces the same digest, so you can verify a value someone gave you by hashing it yourself and comparing. Try <code>hello</code> — its digest starts <code>2cf24dba…</code>.</p>
+      <label for="hashInput">Text to hash</label>
+      <input type="text" id="hashInput" placeholder="Enter text" spellcheck="false" autocomplete="off">
       <button class="btn" onclick="generateHash()" style="margin-top:15px;">
         Generate Hash
       </button>
-      <p id="hashOutput" style="margin-top:20px;"></p>
+      <p id="hashOutput" style="margin-top:20px;word-break:break-all;" aria-live="polite"></p>
+      <button type="button" class="btn-outline" aria-label="Copy SHA-256 hash to clipboard" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('hashOutput').innerText)">Copy result</button>
     </div>
   </div>
 </section>
+
+<section>
+  <div class="container">
+    <div class="kx-grid">
+      <div class="kx-panel"><h3>What hashing is for</h3><p>Integrity checks: confirming a file, message or value is exactly what it claims to be. Hashing is one-way — the digest cannot be turned back into the original text.</p></div>
+      <div class="kx-panel"><h3>What it is not for</h3><p>Storing passwords. Plain SHA-256 is far too fast for that; password storage needs a slow, salted algorithm such as Argon2 or bcrypt. Never hash a real password here expecting it to be safe to share.</p></div>
+    </div>
+    <p class="kx-note">Privacy: the digest is computed in your browser with the Web Crypto API. Your text is not sent to Kryphex or stored.</p>
+  </div>
+</section>
+
+<section><div class="container"><h3>Related tools</h3><div class="kx-actions"><a class="btn-outline" href="base64-tool.html">Base64 Tool</a><a class="btn-outline" href="password-generator.html">Password Generator</a><a class="btn-outline" href="index.html">All tools</a></div></div></section>
 
 <script>
 async function generateHash() {
@@ -52,6 +69,7 @@ async function generateHash() {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/auth.js"></script>
 <script src="../assets/theme.js" defer></script>
+  <script src="../assets/enhance.js" defer></script>
 </body>
 </html>
 

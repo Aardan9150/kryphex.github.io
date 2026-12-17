@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Schedule Consultation</title>
@@ -7,11 +7,12 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <meta name="description" content="Kryphex | Schedule Consultation — Kryphex cybersecurity: penetration testing, cloud security and threat intelligence.">
+  <meta name="description" content="Schedule your 30-minute Kryphex security consultation and choose a time that suits you.">
   <meta name="theme-color" content="#000000">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
 </head>
 <body class="elite-ui page-booking">
 
@@ -29,19 +30,26 @@
     <a href="about.html">About</a>
     <a href="case-studies.html">Case Studies</a>
     <a href="consultation.html">Consultation</a>
-    <a href="booking.html" class="active">Schedule</a>
+    <a href="booking.html" class="active" aria-current="page">Schedule</a>
   </nav>
 
   <div class="menu-toggle" onclick="toggleMenu()">☰</div>
   <div id="authArea" class="header-auth"></div>
 </header>
 
+<main id="main">
 <section class="hero">
-  <h2>Schedule Enterprise Security Consultation</h2>
-  <p>
-    Select a time slot that works for you. A secure meeting link will be
-    generated automatically upon confirmation.
+  <h2>Pick a time for your consultation</h2>
+  <p class="kx-lede">
+    Thirty focused minutes on what you run and where you are exposed.
+    Choose a slot below; the scheduler confirms the booking and sends the
+    meeting details to your email.
   </p>
+  <div class="kx-grid" style="text-align:left;margin-top:28px">
+    <article class="kx-panel"><h3>Bring the shape of your stack</h3><p>Main applications, cloud accounts, AI features — a rough list is enough. No credentials, ever.</p></article>
+    <article class="kx-panel"><h3>Bring the deadline</h3><p>A launch, an audit, a customer security questionnaire: knowing the date lets us scope realistically.</p></article>
+    <article class="kx-panel"><h3>Leave with next steps</h3><p>A prioritised view of exposure and, where it makes sense, a scoped proposal. Where it does not, we will say so.</p></article>
+  </div>
 </section>
 
 <section>
@@ -58,6 +66,14 @@
   </div>
 </section>
 
+<section><div class="container">
+    <p class="kx-note">Scheduler not loading? It needs JavaScript and a connection to Calendly.
+    Email <a href="mailto:contact.kryphex@gmail.com">contact.kryphex@gmail.com</a> with two or three
+    times that suit you and we will book it manually. Not submitted the consultation form yet?
+    Start at <a href="consultation.html">the consultation page</a> so we know what to prepare.</p>
+  </div></section>
+</main>
+
 <footer>
 
   <div class="footer-container">
@@ -65,8 +81,7 @@
     <div class="footer-column">
       <h4>Kryphex</h4>
       <p>
-        Enterprise-focused cybersecurity consultancy delivering
-        structured risk mitigation and zero-trust architecture.
+        Penetration testing, cloud security, threat intelligence and AI security — AI-assisted delivery, human-verified findings.
       </p>
     </div>
 
@@ -74,7 +89,7 @@
       <h4>Contact</h4>
       <p>Email: contact.kryphex@gmail.com</p>
       <p>Business Inquiries: +91 8866553925</p>
-      <p>Region: Global Operations</p>
+      <p>Consultations booked online, held remotely</p>
     </div>
 
     <div class="footer-column">
@@ -88,7 +103,7 @@
   </div>
 
   <div class="footer-bottom">
-    © 2026 Kryphex. Enterprise Cybersecurity Solutions. All Rights Reserved.
+    © 2026 Kryphex. All rights reserved.
   </div>
 
 </footer>
@@ -106,6 +121,7 @@ function toggleMenu() {
 <script src="js/auth.js"></script>
 
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>
 

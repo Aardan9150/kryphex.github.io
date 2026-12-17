@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -10,15 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/enhance.css">
 </head>
 <body>
   <main class="shell">
     <aside class="side">
       <div class="acct">
-        <div id="settingsAvatar" class="av">U</div>
+        <div id="settingsAvatar" class="av" aria-hidden="true">U</div>
         <div><strong id="settingsName">User</strong><span>Personal account</span></div>
       </div>
-      <div class="grp">
+      <nav class="grp" aria-label="Settings">
         <div class="gtitle">Settings</div>
         
         <a class="nav" href="account.html">Account</a>
@@ -28,29 +29,32 @@
         <a class="nav" href="security.html">Security</a>
         <a class="nav" href="sessions.html">Sessions</a>
         <a class="nav" href="privacy.html">Data & Privacy</a>
-        <a class="nav active" href="danger.html">Danger Zone</a>
-      </div>
+        <a class="nav active" aria-current="page" href="danger.html">Danger Zone</a>
+      </nav>
     </aside>
 
     <section class="main">
       <div class="main-top">
         <h1>Danger Zone</h1>
-        <a class="btn" href="account.html">Back</a>
+        <a class="btn" href="account.html">Back to account</a>
       </div>
+      <p class="kx-lede">Irreversible account actions live here. Read carefully before you submit anything.</p>
 
-      <div class="page">
-        <h2>Delete Account Request</h2>
-        <p class="hint">Submit a deletion request. This does not instantly delete the account.</p>
+      <div class="page kx-panel" aria-labelledby="dangerHeading">
+        <h2 id="dangerHeading">Delete account request</h2>
+        <p class="hint">Submitting this form sends a deletion request for review — it does <strong>not</strong> instantly delete your account, and you stay signed in until Kryphex confirms.</p>
 
         <div class="row">
-          <label for="deleteReason">Reason</label>
-          <textarea id="deleteReason" placeholder="Tell us why you want account deletion."></textarea>
+          <ul class="kx-list"><li>Export your profile and consultations from <a href="privacy.html">Data &amp; Privacy</a> first if you want a copy.</li><li>A reason is required so the request can be reviewed.</li><li>Nothing is deleted the moment you submit — Kryphex reviews the request first.</li></ul>
+          <label for="deleteReason">Reason for deletion (required)</label>
+          <textarea id="deleteReason" rows="5" required aria-required="true" aria-describedby="deleteHelp" placeholder="Tell us why you want account deletion."></textarea>
+          <small id="deleteHelp">Do not include passwords or other secrets in this message.</small>
         </div>
 
         <div class="actions">
-          <button id="deleteRequestBtn" class="btn danger" type="button">Submit Delete Request</button>
+          <button id="deleteRequestBtn" class="btn danger" type="button">Submit deletion request</button>
         </div>
-        <p id="status" class="status"></p>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
       </div>
     </section>
   </main>
@@ -102,6 +106,7 @@
     });
   </script>
 <script src="../assets/theme.js" defer></script>
+  <script src="../assets/enhance.js" defer></script>
 </body>
 </html>
 

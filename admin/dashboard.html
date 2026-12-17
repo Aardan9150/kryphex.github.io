@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Admin Dashboard</title>
@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/enhance.css">
 </head>
 <body class="elite-ui page-admin-dashboard">
 <header>
@@ -64,16 +65,18 @@ async function loadAdminData() {
     return;
   }
 
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  container.innerHTML = "";
   data.forEach(item => {
     const div = document.createElement("div");
-    div.className = "card";
+    div.className = "card kx-panel";
     div.innerHTML = `
-      <strong>User ID:</strong> ${item.user_id}<br>
-      <strong>Name:</strong> ${item.full_name}<br>
-      <strong>Company:</strong> ${item.company}<br>
-      <strong>Service:</strong> ${item.service}<br>
+      <strong>User ID:</strong> ${esc(item.user_id)}<br>
+      <strong>Name:</strong> ${esc(item.full_name)}<br>
+      <strong>Company:</strong> ${esc(item.company)}<br>
+      <strong>Service:</strong> ${esc(item.service)}<br>
       <strong>Date:</strong> ${new Date(item.created_at).toLocaleString()}<br><br>
-      ${item.message}
+      ${esc(item.message)}
     `;
     container.appendChild(div);
   });
@@ -82,18 +85,23 @@ async function loadAdminData() {
 loadAdminData();
 </script>
 
+<main>
 <section class="hero">
-  <h2>Admin Dashboard</h2>
+  <h1>Admin dashboard</h1>
+  <p class="kx-lede">Consultation requests submitted through Kryphex, newest first. Access is restricted to admin accounts.</p>
 </section>
 
 <section>
-  <div class="container" id="adminContainer"></div>
+  <div class="container kx-grid" id="adminContainer" aria-live="polite" aria-label="Consultation requests"></div>
+  <p class="kx-note">Treat every request as confidential client information. Do not copy request details into public channels.</p>
 </section>
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/auth.js"></script>
 
 <script src="../assets/theme.js" defer></script>
+  <script src="../assets/enhance.js" defer></script>
 </body>
 </html>
 

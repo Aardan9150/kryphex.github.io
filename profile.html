@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Profile</title>
@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
 </head>
 <body class="hamburger-mode subpage-layout profile-page elite-ui page-profile">
 
@@ -29,58 +30,63 @@
     <a href="consultation.html">Consultation</a>
   </nav>
   <div id="authArea" class="header-auth"></div>
-  <button id="menuToggleBtn" class="menu-toggle" type="button" aria-label="Toggle navigation menu">&#9776;</button>
+  <button id="menuToggleBtn" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
 </header>
 
+<main>
 <section class="hero">
-  <h2>My Profile</h2>
-  <p>Manage your account details and consultation preferences.</p>
+  <h1>My profile</h1>
+  <p class="kx-lede">Manage your account details and consultation preferences. A complete profile helps Kryphex scope your first consultation faster.</p>
 </section>
 
 <section>
   <div class="container profile-wrap">
-    <article class="card profile-card">
-      <h3>Account Information</h3>
+    <article class="card profile-card kx-panel" aria-labelledby="profileHeading">
+      <h2 id="profileHeading">Account information</h2>
+      <p class="kx-note">Your email is your sign-in identity and cannot be changed here. Password and session controls live in <a href="settings/security.html">Security settings</a>.</p>
 
       <div class="profile-grid">
-        <label>Email
-          <input type="email" id="profileEmail" readonly>
+        <label for="profileEmail">Email
+          <input autocomplete="email" type="email" id="profileEmail" readonly>
         </label>
 
-        <label>Full Name
-          <input type="text" id="profileName" placeholder="Enter your full name">
+        <label for="profileName">Full Name
+          <input autocomplete="name" type="text" id="profileName" placeholder="Enter your full name">
         </label>
 
-        <label>Company
-          <input type="text" id="profileCompany" placeholder="Enter your company">
+        <label for="profileCompany">Company
+          <input autocomplete="organization" type="text" id="profileCompany" placeholder="Enter your company">
         </label>
 
-        <label>Role
-          <input type="text" id="profileRole" placeholder="Security Lead, DevOps, CTO...">
+        <label for="profileRole">Role
+          <input autocomplete="organization-title" type="text" id="profileRole" placeholder="Security Lead, DevOps, CTO...">
         </label>
 
-        <label>Phone
-          <input type="text" id="profilePhone" placeholder="+91 ...">
+        <label for="profilePhone">Phone
+          <input autocomplete="tel" type="tel" id="profilePhone" placeholder="+91 ...">
         </label>
 
-        <label>Region
-          <input type="text" id="profileRegion" placeholder="India / APAC / US ...">
+        <label for="profileRegion">Region
+          <input autocomplete="country-name" type="text" id="profileRegion" placeholder="India / APAC / US ...">
         </label>
       </div>
 
-      <label>About / Notes
-        <textarea id="profileBio" rows="5" placeholder="Your security goals, stack, priorities..."></textarea>
+      <label for="profileBio">About / notes
+        <textarea id="profileBio" aria-describedby="bioHelp" rows="5" placeholder="Your security goals, stack, priorities..."></textarea>
       </label>
+      <small id="bioHelp">Share your security goals, stack and priorities. Do not paste passwords, keys or other secrets.</small>
 
       <div class="profile-actions">
         <button class="btn" id="saveProfileBtn" type="button">Save Profile</button>
         <button class="btn-outline" id="resetProfileBtn" type="button">Reset</button>
       </div>
 
-      <p id="profileStatus" class="profile-status">Loading profile...</p>
+      <p id="profileStatus" class="profile-status" role="status" aria-live="polite">Loading profile…</p>
+      <div class="kx-actions"><a class="btn-outline" href="settings/account.html">Account settings</a><a class="btn-outline" href="consultation.html">Book a consultation</a></div>
     </article>
   </div>
 </section>
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/auth.js"></script>
@@ -202,6 +208,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 </script>
 
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>
 
