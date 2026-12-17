@@ -81,21 +81,40 @@
 
     .btn.primary:hover { background: linear-gradient(135deg, var(--btn-hover), #1e40af); }
   </style>
-  <meta name="description" content="Kryphex | Offline — Kryphex cybersecurity: penetration testing, cloud security and threat intelligence.">
+  <meta name="description" content="You are offline. Reconnect to continue using Kryphex.">
   <meta name="theme-color" content="#000000">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
+  <style>
+    body{background:radial-gradient(900px 480px at 12% -10%,rgba(214,178,94,.14),transparent 58%),#000!important;color:#f4f1e8!important;font-family:'Archivo',system-ui,sans-serif!important}
+    .wrap{background:#070707!important;border:1px solid rgba(214,178,94,.4)!important;border-radius:4px!important;box-shadow:0 40px 100px rgba(0,0,0,.65)!important;backdrop-filter:none!important}
+    .wrap h1{font-family:'Fraunces',Georgia,serif!important;font-weight:560}
+    .wrap p{color:#b8b4a8!important}
+    .wrap .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d6b25e}
+    .btn{border:1px solid rgba(244,241,232,.3)!important;background:transparent!important;color:#f4f1e8!important;border-radius:3px!important;min-height:48px;display:inline-flex;align-items:center}
+    .btn.primary{background:#d6b25e!important;border-color:#d6b25e!important;color:#17150f!important}
+    .btn.primary:hover{background:#e8c87e!important}
+    .btn:hover{border-color:#d6b25e!important;color:#d6b25e!important}
+    .btn.primary:hover{color:#17150f!important}
+  </style>
 </head>
-<body>
-  <main class="wrap">
-    <h1>You're offline.</h1>
-    <p>Kryphex can't reach the network right now. You can retry, open the landing page, or continue with cached pages.</p>
+<body class="page-offline">
+  <main class="wrap" id="main">
+    <p class="eyebrow">Kryphex · Connection lost</p>
+    <h1>You are offline.</h1>
+    <p>Your device cannot reach the network, so live features — sign-in,
+    consultations and the exposure checks — will not work until you reconnect.
+    Nothing you entered has been sent. Reconnect, then try again; pages you
+    have already loaded may still be readable from cache.</p>
     <div class="actions">
-      <button class="btn primary" type="button" onclick="window.location.reload()">Try Again</button>
-      <a class="btn" href="/index.html">Go to Landing</a>
+      <button class="btn primary" type="button" onclick="window.location.reload()">Try again</button>
+      <a class="btn" href="/index.html">Go to homepage</a>
+      <a class="btn" href="/services.html">Browse services</a>
     </div>
   </main>
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>

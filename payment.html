@@ -1,15 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Secure Payment</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-  <meta name="description" content="Kryphex | Secure Payment — Kryphex cybersecurity: penetration testing, cloud security and threat intelligence.">
+  <meta name="description" content="Pay ₹2,999 for your Kryphex security consultation via Razorpay, then schedule your session.">
   <meta name="theme-color" content="#000000">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
 </head>
 <body class="elite-ui page-payment">
 
@@ -22,10 +23,12 @@
   <div id="authArea" class="header-auth"></div>
 </header>
 
+<main id="main">
 <section class="hero">
-  <h2>Secure Consultation Payment</h2>
-  <p>
-    Complete your payment securely to proceed with scheduling your consultation.
+  <h2>Pay for your consultation</h2>
+  <p class="kx-lede">
+    One consultation session, one fixed price. Pay below, keep the receipt,
+    then schedule your slot — or email us the receipt and we will book it with you.
   </p>
 </section>
 
@@ -33,17 +36,28 @@
   <div class="container" style="text-align:center;">
 
     <div class="card">
-      <h3>Enterprise Security Consultation</h3>
-      <p style="font-size:18px; font-weight:600;">Rs 2,999</p>
+      <h3>Kryphex security consultation</h3>
+      <p style="font-size:30px; font-weight:700;">₹2,999</p>
+      <ul class="kx-list" style="text-align:left">
+        <li>A focused session on your systems, exposure and priorities</li>
+        <li>A prioritised next-step plan you keep, whichever way you decide</li>
+        <li>Honest scoping of any larger engagement — no obligation to proceed</li>
+      </ul>
 
       <button class="btn" onclick="openPaymentLink()">
-        Pay Securely
+        Pay ₹2,999 with Razorpay
       </button>
 
-      <p style="margin-top:20px; font-size:13px; color:#666;">
-        Payments are securely processed via Razorpay.
-        International cards are supported.
+      <p style="margin-top:20px; font-size:14px;">
+        Payment is processed by Razorpay in a new tab; Kryphex never sees or
+        stores your card details. If the payment page does not open, or you are
+        charged without a receipt, email
+        <a href="mailto:contact.kryphex@gmail.com">contact.kryphex@gmail.com</a>
+        before paying again — do not pay twice.
       </p>
+      <p style="font-size:14px;">See our <a href="refund-policy.html">refund policy</a> and
+      <a href="terms.html">terms</a>. Already paid?
+      <a href="booking.html">Schedule your session</a>.</p>
     </div>
 
   </div>
@@ -56,15 +70,18 @@ function openPaymentLink() {
 }
 </script>
 
+</main>
+
 <footer>
   <div class="footer-bottom">
-    © 2026 Kryphex. Enterprise Cybersecurity Solutions.
+    © 2026 Kryphex. All rights reserved.
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/auth.js"></script>
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>
 

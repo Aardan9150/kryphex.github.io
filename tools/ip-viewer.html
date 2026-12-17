@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Public IP Viewer</title>
@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/enhance.css">
 </head>
 <body class="elite-ui page-tools-ip-viewer">
 
@@ -23,16 +24,31 @@
 
 <section class="hero">
   <h2>Public IP Viewer</h2>
+  <p class="kx-lede">See the public IP address your connection presents to the internet — the address websites, mail servers and firewalls actually see.</p>
 </section>
 
 <section>
   <div class="container">
     <div class="card">
+      <p><strong>How to use:</strong> choose the button and your current public IP appears below. Useful when allow-listing an address, checking whether a VPN is really routing your traffic, or confirming which network you are on.</p>
       <button class="btn" onclick="getIP()">Check My Public IP</button>
-      <p id="ipResult" style="margin-top:20px;"></p>
+      <p id="ipResult" style="margin-top:20px;" aria-live="polite"></p>
+      <button type="button" class="btn-outline" aria-label="Copy public IP address to clipboard" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('ipResult').innerText)">Copy result</button>
     </div>
   </div>
 </section>
+
+<section>
+  <div class="container">
+    <div class="kx-grid">
+      <div class="kx-panel"><h3>Public vs local</h3><p>Your router gives your device a private address at home or in the office. This tool shows the single public address your whole network shares with the outside world — it is not your device's local address, and it reveals no precise location on its own.</p></div>
+      <div class="kx-panel"><h3>If nothing appears</h3><p>The lookup needs an internet connection. If the result stays empty, check your connection or any blocker that may be stopping the request, then try again.</p></div>
+    </div>
+    <p class="kx-note">Privacy, honestly: this is the one tool that cannot work purely in your browser. Clicking the button asks the third-party ipify service what address your request came from, so ipify sees your IP — that is the entire point of the lookup. Kryphex does not receive or store the result.</p>
+  </div>
+</section>
+
+<section><div class="container"><h3>Related tools</h3><div class="kx-actions"><a class="btn-outline" href="vulnerability-sim.html">Scan Simulation</a><a class="btn-outline" href="password-checker.html">Password Analyzer</a><a class="btn-outline" href="index.html">All tools</a></div></div></section>
 
 <script>
 async function getIP() {
@@ -46,6 +62,7 @@ async function getIP() {
 <script src="../js/auth.js"></script>
 
 <script src="../assets/theme.js" defer></script>
+  <script src="../assets/enhance.js" defer></script>
 </body>
 </html>
 

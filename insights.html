@@ -1,15 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Security Insights</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-  <meta name="description" content="Kryphex | Security Insights — Kryphex cybersecurity: penetration testing, cloud security and threat intelligence.">
+  <meta name="description" content="Kryphex security insights: zero-trust architecture, AI and LLM security, cloud posture and threat intelligence, written for teams who have to act on it.">
   <meta name="theme-color" content="#000000">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
 </head>
 
 <body class="hamburger-mode elite-ui page-insights">
@@ -17,16 +18,12 @@
 <!-- ================= HEADER ================= -->
 
 <header>
-  <h1 class="logo">
-    <a href="home.html">
-      <img src="logo.svg" alt="Kryphex Logo" style="height:28px;">
-    </a>
-  </h1>
+  <div class="logo"><a href="home.html" aria-label="Kryphex home"><img src="logo.svg" alt="" width="120" height="28"></a></div>
 
-  <nav id="nav-links">
+  <nav id="nav-links" aria-label="Primary">
     <a href="home.html">Home</a>
     <a href="services.html">Services</a>
-    <a href="insights.html" class="active">Insights</a>
+    <a href="insights.html" class="active" aria-current="page">Insights</a>
     <a href="about.html">About</a>
     <a href="tools/">Tools</a>
     <a href="case-studies.html">Case Studies</a>
@@ -34,68 +31,59 @@
   </nav>
   <div id="authArea" class="header-auth"></div>
 
-  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Toggle navigation menu" aria-controls="nav-links" aria-expanded="false">☰</button>
 </header>
+<main id="main">
 
-<!-- ================= HERO ================= -->
-
-<section class="hero">
-  <h2>Security Insights</h2>
-  <p>
-    Research, threat intelligence, and modern cybersecurity strategy.
-  </p>
+<section class="hero" aria-labelledby="insights-title">
+  <p class="eyebrow">Insights</p>
+  <h1 id="insights-title">Security thinking you can act on.</h1>
+  <p class="kx-lede">Research, threat intelligence and strategy — written plainly, without invented statistics, for teams who have to turn reading into fixes.</p>
 </section>
 
-<!-- ================= ARTICLE ================= -->
-
-<section>
+<section aria-labelledby="topics-title">
   <div class="container">
+    <h2 id="topics-title">Start with a topic</h2>
+    <div class="kx-grid">
+      <article class="kx-panel"><h3>Zero trust</h3><p>Why network location stopped being a security boundary, and what replaces it. Featured below.</p></article>
+      <article class="kx-panel"><h3><a href="ai-security.html">AI &amp; LLM security</a></h3><p>Prompt injection, data leakage and agent abuse — and the 60-second self-check for your own AI features.</p></article>
+      <article class="kx-panel"><h3><a href="cloud-security.html">Cloud posture</a></h3><p>The identity, storage and network misconfigurations that expose cloud estates, in priority order.</p></article>
+      <article class="kx-panel"><h3><a href="threat-intelligence.html">Threat intelligence</a></h3><p>Separating the vulnerabilities attackers are exploiting now from the noise of every CVE feed.</p></article>
+    </div>
+  </div>
+</section>
 
+<section aria-labelledby="zero-trust-title">
+  <div class="container">
     <article class="card">
-
-      <h3>Zero-Trust Architecture: Why Traditional Perimeter Security Is Obsolete</h3>
-
-      <p>
-        Traditional cybersecurity models relied heavily on perimeter-based defense,
-        assuming that threats originate outside the network boundary. However, the
-        rapid adoption of cloud infrastructure, remote work, and distributed systems
-        has fundamentally reshaped the threat landscape.
-      </p>
-
-      <p>
-        Zero-trust architecture operates on a simple principle: never trust,
-        always verify. Instead of granting implicit trust based on network location,
-        every access request must be continuously authenticated, authorized,
-        and validated.
-      </p>
-
-      <p><strong>Core components of zero-trust implementation include:</strong></p>
-
-      <ul>
-        <li>Strict identity and access management (IAM)</li>
-        <li>Least-privilege enforcement</li>
-        <li>Continuous monitoring and behavioral analysis</li>
-        <li>Micro-segmentation of network resources</li>
+      <p class="eyebrow">Featured insight</p>
+      <h2 id="zero-trust-title">Zero-trust architecture: why perimeter security is obsolete</h2>
+      <p>Traditional models assumed threats originate outside the network boundary, so they fortified the edge and trusted the inside. Cloud infrastructure, remote work and distributed systems dissolved that boundary: your applications, data and people are everywhere, and so is the attacker’s foothold.</p>
+      <h3>Never trust, always verify</h3>
+      <p>Zero trust grants no implicit trust based on network location. Every access request is authenticated, authorised and validated — continuously, not once at login. A compromised account or device then buys an attacker far less lateral movement.</p>
+      <h3>The core components</h3>
+      <ul class="kx-list">
+        <li><strong>Strict identity and access management</strong> — strong authentication, especially MFA on privileged access.</li>
+        <li><strong>Least-privilege enforcement</strong> — every identity, human or machine, holds only the access its job requires.</li>
+        <li><strong>Continuous monitoring</strong> — behaviour and access patterns watched for anomalies, not just logged.</li>
+        <li><strong>Micro-segmentation</strong> — resources isolated so one breach cannot become every breach.</li>
       </ul>
-
-      <p>
-        By eliminating implicit trust, organizations significantly reduce lateral
-        movement opportunities for attackers and strengthen their defensive posture
-        against both internal and external threats.
-      </p>
-
-      <p>
-        As modern infrastructure becomes increasingly decentralized, zero-trust
-        is no longer optional — it is foundational to resilient cybersecurity strategy.
-      </p>
-
+      <h3>A practical first sequence</h3>
+      <ol class="kx-list">
+        <li>Inventory identities and remove dormant or over-privileged accounts.</li>
+        <li>Enforce MFA everywhere, starting with administrators and remote access.</li>
+        <li>Segment the systems whose compromise would hurt most.</li>
+        <li>Log and alert on access to those systems, then review weekly.</li>
+      </ol>
+      <p>Zero trust is not a product purchase; it is a phased architecture decision. Our <a href="cloud-security.html">cloud security</a> and identity work sequences it against your actual estate.</p>
+      <div class="kx-actions"><a class="btn" href="consultation.html">Discuss your architecture</a><a class="btn-outline" href="resources.html">More resources</a></div>
     </article>
-
   </div>
 </section>
 
 <!-- ================= FOOTER ================= -->
 
+</main>
 <footer>
 
   <div class="footer-container">
@@ -110,8 +98,8 @@
 
     <div class="footer-column">
       <h4>Contact</h4>
-      <p>Email: contact.kryphex@gmail.com</p>
-      <p>Business Inquiries: +91 8866553925</p>
+      <p>Email: <a href="mailto:contact.kryphex@gmail.com">contact.kryphex@gmail.com</a></p>
+      <p>Business inquiries: <a href="tel:+918866553925">+91 8866553925</a></p>
       <p>Global Operations</p>
     </div>
 
@@ -141,6 +129,7 @@ function toggleMenu() {
 <script src="js/auth.js"></script>
 
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>
 

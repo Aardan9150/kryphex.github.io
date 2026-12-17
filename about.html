@@ -2,36 +2,32 @@
 <html lang="en">
 <head>
   <title>About Kryphex | Defence-First Cybersecurity</title>
-  <meta name="description" content="Kryphex is a defence-first cybersecurity consultancy helping organisations assess, prioritise and remediate security risk.">
+  <meta name="description" content="About Kryphex: a defence-first cybersecurity consultancy. How we scope, test, prioritise and help remediate risk across web, cloud, identity and AI systems.">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
   <meta name="theme-color" content="#000000">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
 </head>
 <body class="hamburger-mode elite-ui page-about">
 
 <header>
-<h1>
-  <a href="home.html" style="display:flex; align-items:center;">
-    <img src="logo.svg" alt="Kryphex Logo" style="height:28px;">
-  </a>
-</h1>
-  <nav id="nav-links">
+<div class="logo"><a href="home.html" style="display:flex; align-items:center;" aria-label="Kryphex home"><img src="logo.svg" alt="" width="120" height="28"></a></div>
+  <nav id="nav-links" aria-label="Primary">
     <a href="home.html">Home</a>
     <a href="services.html">Services</a>
     <a href="insights.html">Insights</a>
-    <a href="about.html" class="active">About</a>
+    <a href="about.html" class="active" aria-current="page">About</a>
     <a href="tools/">Tools</a>
     <a href="case-studies.html">Case Studies</a>
     <a href="consultation.html">Consultation</a>
   </nav>
   <div id="authArea" class="header-auth"></div>
 
-  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Toggle navigation menu" aria-controls="nav-links" aria-expanded="false">☰</button>
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -40,50 +36,54 @@
     })(window, document, "clarity", "script", "vosfh2qvb3");
 </script>
 </header>
+<main id="main">
 
-<section class="hero">
-  <h2>About Kryphex</h2>
-  <p>
-    Engineering resilient digital infrastructures through structured,
-    defense-first cybersecurity strategy.
-  </p>
-</section>
-
-<section>
-  <div class="container">
-
-    <h3>Our Mission</h3>
-    <div class="card">
-      Kryphex exists to protect critical digital systems from evolving
-      threat landscapes through proactive security architecture and
-      structured risk mitigation.
-    </div>
-
-    <h3>Our Approach</h3>
-    <div class="card">
-      We operate on a zero-trust foundation, prioritizing identity validation,
-      least-privilege enforcement, and continuous monitoring across all
-      infrastructure layers.
-    </div>
-
-    <h3>Methodology</h3>
-    <div class="card">
-      Every engagement follows a structured lifecycle:
-      <br><br>
-      Assessment → Threat Modeling → Risk Prioritization →
-      Remediation Strategy → Continuous Improvement
-    </div>
-
-    <h3>Why Kryphex</h3>
-    <div class="card">
-      Unlike reactive security models, Kryphex focuses on proactive
-      infrastructure design, vulnerability prevention, and long-term
-      resilience planning.
-    </div>
-
+<section class="hero" aria-labelledby="about-title">
+  <p class="eyebrow">About Kryphex</p>
+  <h1 id="about-title">Security work judged by what it fixes.</h1>
+  <p class="kx-lede">Kryphex is a defence-first cybersecurity consultancy. We find the weaknesses an attacker would actually use, rank them by real-world exploitability, and stay with the remediation until the exposure is closed — not just reported.</p>
+  <div class="kx-actions">
+    <a class="btn" href="services.html">Explore the eight services</a>
+    <a class="btn-outline" href="consultation.html">Book a consultation — ₹2,999</a>
   </div>
 </section>
 
+<section aria-labelledby="principles-title">
+  <div class="container">
+    <h2 id="principles-title">How we work</h2>
+    <div class="kx-grid">
+      <article class="kx-panel"><h3>Authorised, always</h3><p>Every test runs inside a written scope you approve first: named systems, agreed windows, clear stop conditions. No scope, no testing.</p></article>
+      <article class="kx-panel"><h3>AI-assisted, human-verified</h3><p>AI helps us enumerate faster and generate more test variants — including prompt-injection attacks against AI systems. A human tester verifies every finding before it reaches your report.</p></article>
+      <article class="kx-panel"><h3>Prioritised by exploitability</h3><p>Findings are ranked by likelihood, impact and how easily they can be exploited today, so your team fixes the dangerous issues first instead of working a flat list.</p></article>
+      <article class="kx-panel"><h3>Evidence, not adjectives</h3><p>Each finding carries reproduction steps and proof. If we cannot demonstrate it, we do not ask you to pay to fix it.</p></article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="method-title">
+  <div class="container">
+    <h2 id="method-title">Methodology</h2>
+    <p class="kx-lede">The same disciplined lifecycle on every engagement, whether it is a web application test or an AI red-team exercise.</p>
+    <ol class="kx-list">
+      <li><strong>Assess</strong> — map the attack surface: applications, APIs, cloud, identity and AI features.</li>
+      <li><strong>Model</strong> — identify how a realistic attacker would chain weaknesses together.</li>
+      <li><strong>Test</strong> — validate exposure with controlled, authorised testing.</li>
+      <li><strong>Prioritise</strong> — rank findings by likelihood, impact and exploitability.</li>
+      <li><strong>Remediate</strong> — sequenced fixes with owners, then retest to confirm closure.</li>
+    </ol>
+    <p class="kx-note">We do not publish invented client names, certifications or outcome statistics. What we claim on this site is what we can stand behind in a scoping call.</p>
+  </div>
+</section>
+
+<section aria-labelledby="coverage-title">
+  <div class="container">
+    <h2 id="coverage-title">What we cover</h2>
+    <p>Eight services, one standard of proof: <a href="penetration-testing.html">penetration testing</a>, <a href="cloud-security.html">cloud security</a>, <a href="threat-intelligence.html">threat intelligence</a>, <a href="ai-security.html">AI &amp; LLM security</a>, attack surface management, identity security, incident readiness, and compliance readiness. See the full list on the <a href="services.html">services page</a>, or start with the <a href="insights.html">insights</a> and <a href="tools/">free tools</a>.</p>
+    <div class="kx-actions"><a class="btn" href="consultation.html">Start with a consultation</a></div>
+  </div>
+</section>
+
+</main>
 <footer>
 
   <div class="footer-container">
@@ -98,8 +98,8 @@
 
     <div class="footer-column">
       <h4>Contact</h4>
-      <p>Email: contact.kryphex@gmail.com</p>
-      <p>Business Inquiries: +91 8866553925</p>
+      <p>Email: <a href="mailto:contact.kryphex@gmail.com">contact.kryphex@gmail.com</a></p>
+      <p>Business inquiries: <a href="tel:+918866553925">+91 8866553925</a></p>
       <p>Region: Global Operations</p>
     </div>
 
@@ -152,6 +152,7 @@ highlightActiveNav();
 <script src="js/auth.js?v=2"></script>
 
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>
 

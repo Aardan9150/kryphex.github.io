@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | JWT Decoder</title>
@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/enhance.css">
 </head>
 <body class="elite-ui page-tools-jwt-decoder">
 <header>
@@ -30,11 +31,20 @@
 
 <div class="dashboard-content">
   <h2>JWT Decoder</h2>
-
-  <textarea id="jwtInput" placeholder="Paste JWT here"></textarea>
+  <p class="kx-lede">Read the claims inside a JSON Web Token — who it was issued to, what role it carries, and when it expires.</p>
+  <p><strong>How to use:</strong> paste a token and choose <em>Decode</em>. A JWT has three dot-separated parts (header, payload, signature); this tool decodes the payload and prints it as JSON. Safe example to try:</p>
+  <p><code style="word-break:break-all;">eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9.eyJzdWIiOiAidXNlci0xMjMiLCAicm9sZSI6ICJleGFtcGxlIiwgImV4cCI6IDE4OTM0NTYwMDB9.example-signature</code></p>
+  <label for="jwtInput">JSON Web Token</label>
+  <textarea id="jwtInput" placeholder="Paste JWT here" spellcheck="false" autocomplete="off"></textarea>
   <button class="btn" onclick="decodeJWT()">Decode</button>
-
-  <pre id="jwtOutput"></pre>
+  <button type="button" class="btn-outline" aria-label="Copy decoded payload to clipboard" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('jwtOutput').innerText)">Copy result</button>
+  <pre id="jwtOutput" aria-live="polite"></pre>
+  <div class="kx-grid">
+    <div class="kx-panel"><h3>Decoding is not verifying</h3><p>Anyone can read a JWT payload — that is by design. This tool does <strong>not</strong> check the signature, so a decoded token proves nothing about who issued it or whether it was tampered with. Never trust claims from a token your server has not verified.</p></div>
+    <div class="kx-panel"><h3>Reading the claims</h3><ul class="kx-list"><li><code>sub</code> — the subject, usually a user ID.</li><li><code>exp</code> / <code>iat</code> — expiry and issued-at times, in seconds since the epoch.</li><li><code>iss</code> / <code>aud</code> — who issued it and who it is meant for.</li></ul></div>
+  </div>
+  <p class="kx-note">Privacy: decoding happens in your browser and nothing is sent to Kryphex. Even so, a live token is a credential — prefer expired or test tokens here, and never paste one into a site you do not trust.</p>
+  <div class="kx-actions"><a class="btn-outline" href="base64-tool.html">Base64 Tool</a><a class="btn-outline" href="hash-generator.html">SHA-256 Generator</a><a class="btn-outline" href="index.html">All tools</a></div>
 </div>
 
 </div>
@@ -43,8 +53,9 @@
 function decodeJWT() {
   const token = document.getElementById("jwtInput").value;
   try {
-    const payload = token.split('.')[1];
-    const decoded = JSON.parse(atob(payload));
+    let payload = token.trim().split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    while (payload.length % 4) payload += '=';
+    const decoded = JSON.parse(decodeURIComponent(escape(atob(payload))));
     document.getElementById("jwtOutput").innerText =
       JSON.stringify(decoded, null, 2);
   } catch {
@@ -57,6 +68,7 @@ function decodeJWT() {
 <script src="../js/auth.js"></script>
 
 <script src="../assets/theme.js" defer></script>
+  <script src="../assets/enhance.js" defer></script>
 </body>
 </html>
 

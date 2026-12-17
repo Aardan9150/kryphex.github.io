@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Scan History</title>
@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/enhance.css">
 </head>
 <body class="elite-ui page-tools-history">
 <header>
@@ -24,6 +25,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+const escHtml = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
 const supabaseClient = supabase.createClient(
   "https://xvtnnszvfbirixppbdtl.supabase.co",
   "sb_publishable_pQJ3E0t7j34sImItSqxn6Q_jLBGuasq"
@@ -55,9 +58,9 @@ async function loadHistory() {
     const div = document.createElement("div");
     div.className = "card";
     div.innerHTML = `
-      <strong>Target:</strong> ${log.target}<br>
+      <strong>Target:</strong> ${escHtml(log.target)}<br>
       <strong>Date:</strong> ${new Date(log.created_at).toLocaleString()}<br><br>
-      <pre>${log.result}</pre>
+      <pre>${escHtml(log.result)}</pre>
     `;
     container.appendChild(div);
   });
@@ -68,14 +71,24 @@ loadHistory();
 
 <section class="hero">
   <h2>Your Scan History</h2>
+  <p class="kx-lede">Saved scan results attached to your Kryphex account, newest first.</p>
+  <p>Each entry shows the target, the date, and the stored result. If you see “No scans yet”, no results have been saved to your account — the free <a href="vulnerability-sim.html">scan simulation</a> does not create entries here, because it does not scan anything. Real assessment findings are delivered as part of an agreed engagement.</p>
 </section>
 
 <section>
-  <div class="container" id="historyContainer"></div>
+  <div class="container" id="historyContainer" aria-live="polite"></div>
+</section>
+
+<section>
+  <div class="container">
+    <p class="kx-note">Privacy: this page requires sign-in and loads scan logs from Kryphex's Supabase backend, filtered to your account. If you are redirected to login, sign in and return here.</p>
+    <div class="kx-actions"><a class="btn" href="../consultation.html">Book a consultation</a><a class="btn-outline" href="my-consultations.html">My consultations</a><a class="btn-outline" href="index.html">All tools</a></div>
+  </div>
 </section>
 
 <script src="../js/auth.js"></script>
 <script src="../assets/theme.js" defer></script>
+  <script src="../assets/enhance.js" defer></script>
 </body>
 </html>
 

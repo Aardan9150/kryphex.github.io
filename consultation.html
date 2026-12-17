@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Request Consultation</title>
@@ -92,11 +92,12 @@
   }
 
   </style>
-  <meta name="description" content="Kryphex | Request Consultation — Kryphex cybersecurity: penetration testing, cloud security and threat intelligence.">
+  <meta name="description" content="Book a Kryphex security consultation for ₹2,999. Tell us what you run and what worries you; we scope the right engagement before you commit.">
   <meta name="theme-color" content="#000000">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
 </head>
 
 <body class="hamburger-mode subpage-layout elite-ui page-consultation">
@@ -120,12 +121,19 @@
   <div class="menu-toggle" onclick="toggleMenu()">☰</div>
 </header>
 
+<main id="main">
 <section class="hero">
-  <h2>Request Enterprise Consultation</h2>
-  <p>
-    Connect with our security specialists to assess infrastructure risks,
-    compliance posture, and threat exposure.
+  <h2>Book a security consultation</h2>
+  <p class="kx-lede">
+    One focused session — ₹2,999 — to map what you run, where you are exposed,
+    and which engagement, if any, is worth paying for. If the honest answer is
+    “fix these three things yourselves first”, that is what you will hear.
   </p>
+  <div class="kx-grid" style="text-align:left;margin-top:28px">
+    <article class="kx-panel"><h3>1 · Tell us the shape</h3><p>Your stack, your AI surface, your cloud accounts — whatever is in scope. Two minutes, no documents needed yet.</p></article>
+    <article class="kx-panel"><h3>2 · Pick a time</h3><p>After you submit, the scheduler opens below so you can choose a slot that suits you.</p></article>
+    <article class="kx-panel"><h3>3 · Leave with a plan</h3><p>A prioritised view of your exposure and a scoped proposal — or a straight answer that you do not need us yet.</p></article>
+  </div>
 </section>
 
 <section>
@@ -136,32 +144,44 @@
       <form id="consultationForm" onsubmit="return false;">
 
         <div class="form-row">
-          <input id="fullName" name="fullName" type="text" placeholder="Full Name" required>
-          <input id="email" name="email" type="email" placeholder="Work Email" required>
+          <div><label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Your full name" required></div>
+          <div><label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
         </div>
 
         <div class="form-row">
-          <input id="company" name="company" type="text" placeholder="Company Name">
-          <input id="industry" name="industry" type="text" placeholder="Industry">
+          <div><label for="company">Company (optional)</label>
+          <input id="company" name="company" type="text" autocomplete="organization" placeholder="Company name"></div>
+          <div><label for="industry">Industry (optional)</label>
+          <input id="industry" name="industry" type="text" autocomplete="off" placeholder="e.g. Fintech, healthcare, SaaS"></div>
         </div>
 
+        <label for="service">What do you need help with?</label>
         <select id="service" name="service" required>
-          <option value="">Select Service Interest</option>
+          <option value="">Select a service</option>
           <option>Penetration Testing</option>
           <option>Cloud Security</option>
           <option>Threat Detection</option>
           <option>Security Architecture</option>
+          <option>AI &amp; LLM Security</option>
+          <option>Attack Surface &amp; Vulnerability Management</option>
+          <option>Identity &amp; Access Security</option>
+          <option>Incident Readiness &amp; Ransomware Resilience</option>
+          <option>Compliance &amp; Privacy Readiness</option>
+          <option>Not sure yet</option>
         </select>
 
-        <textarea id="message" name="message" rows="6" placeholder="Briefly describe your security objectives"></textarea>
+        <label for="message">What are you worried about? (optional)</label>
+        <textarea id="message" name="message" rows="6" placeholder="e.g. We launch a customer-facing AI assistant next month and nobody has tested it for prompt injection."></textarea>
 
         <div class="consultation-actions">
           <button type="button" class="btn" id="consultationSubmitBtn" onclick="submitConsultation()">
-            Schedule Consultation
+            Request consultation &amp; pick a time
           </button>
         </div>
 
-        <p id="consultationStatus" class="consultation-note" style="margin-top:12px;"></p>
+        <p id="consultationStatus" class="consultation-note" style="margin-top:12px;" role="status" aria-live="polite"></p>
 
       </form>
 
@@ -170,21 +190,26 @@
       </div>
 
       <p class="consultation-note">
-        All consultation requests are treated with strict confidentiality.
+        You need a Kryphex account to submit, so your request stays attached to you.
+        What you share here is used only to prepare for the session and is treated
+        confidentially. Prefer email? Write to
+        <a href="mailto:contact.kryphex@gmail.com">contact.kryphex@gmail.com</a>.
       </p>
+      <p class="kx-note" style="margin-top:18px">Worth preparing, if you have it handy: a list of your main systems or cloud accounts, any recent audit or incident, and the deadline driving this. None of it is required to book.</p>
 
     </div>
 
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="footer-container">
     <div class="footer-column">
       <h4>Kryphex</h4>
       <p>
-        Enterprise-focused cybersecurity consultancy delivering
-        structured risk mitigation and zero-trust architecture.
+        Penetration testing, cloud security, threat intelligence and AI security — AI-assisted delivery, human-verified findings.
       </p>
     </div>
 
@@ -192,7 +217,7 @@
       <h4>Contact</h4>
       <p>Email: contact.kryphex@gmail.com</p>
       <p>Business Inquiries: +91 8866553925</p>
-      <p>Region: Global Operations</p>
+      <p>Consultations booked online, held remotely</p>
     </div>
 
     <div class="footer-column">
@@ -205,7 +230,7 @@
   </div>
 
   <div class="footer-bottom">
-    © 2026 Kryphex. Enterprise Cybersecurity Solutions. All Rights Reserved.
+    © 2026 Kryphex. All rights reserved.
   </div>
 </footer>
 
@@ -486,6 +511,7 @@ function debugLog(message) {
 </script>
 
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>
 

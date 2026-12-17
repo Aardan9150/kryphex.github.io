@@ -36,6 +36,7 @@
     .ai-steps p{line-height:1.7;color:var(--kx-bone-dim)}
     @media(max-width:900px){.ai-grid,.ai-steps{grid-template-columns:1fr}.ai-check{grid-template-columns:1fr}}
   </style>
+  <link rel="stylesheet" href="assets/enhance.css">
 </head>
 <body class="elite-ui page-ai-security">
 <header>
@@ -44,7 +45,7 @@
   <nav id="nav-links">
     <a href="index.html">Home</a>
     <a href="services.html">Services</a>
-    <a href="ai-security.html" class="active">AI Security</a>
+    <a href="ai-security.html" class="active" aria-current="page">AI Security</a>
     <a href="insights.html">Insights</a>
     <a href="about.html">About</a>
     <a href="consultation.html">Consultation</a>
@@ -52,7 +53,7 @@
   <div id="authArea" class="header-auth"></div>
 </header>
 
-<main class="ai-wrap">
+<main class="ai-wrap" id="main">
   <section class="ai-hero">
     <span class="eyebrow">AI &amp; LLM security · OWASP LLM Top 10 aligned</span>
     <h1>Your chatbot follows instructions. <em>Whose?</em></h1>
@@ -93,7 +94,7 @@
     <p class="ai-lede">Tick everything that is true today. The verdict updates as you go —
       no data leaves your browser.</p>
     <div class="ai-check">
-      <div id="aiQuestions">
+      <div id="aiQuestions" role="group" aria-label="AI exposure self-check questions">
         <label class="check"><input type="checkbox" data-w="18"> Our AI is reachable by the public or by customers</label>
         <label class="check"><input type="checkbox" data-w="18"> It can access internal documents, tickets or customer data</label>
         <label class="check"><input type="checkbox" data-w="16"> It can take actions — send email, call APIs, query databases, browse</label>
@@ -104,7 +105,7 @@
       </div>
       <aside class="ai-verdict" aria-live="polite">
         <div class="eyebrow">Exposure score</div>
-        <div class="big" id="aiScore">0</div>
+        <div class="big" id="aiScore" aria-label="Exposure score out of 100">0</div>
         <p><strong id="aiBand">Tick what applies.</strong></p>
         <p id="aiAdvice">Most teams discover at least two of these are true — and that
           combination is exactly what prompt-injection attacks need.</p>
@@ -119,6 +120,27 @@
     <div><b>03 — PROVE</b><h3>Evidence</h3><p>Reproducible transcripts for every finding — no theoretical risks.</p></div>
     <div><b>04 — HARDEN</b><h3>Fix &amp; retest</h3><p>Guardrails, privilege limits and output controls, then we attack it again.</p></div>
   </section>
+  <section aria-label="What you receive">
+    <span class="eyebrow">Deliverables</span>
+    <h2>Evidence, not opinions</h2>
+    <p class="kx-lede">Every finding ships with the exact conversation that produced it, so your team can reproduce it, fix it, and prove the fix held.</p>
+    <div class="kx-grid">
+      <article class="kx-panel"><h3>Attack transcripts</h3><p>Reproducible prompt-injection, jailbreak and leakage transcripts for each successful attack — including the ones that failed, so you know what already holds.</p></article>
+      <article class="kx-panel"><h3>Blast-radius rating</h3><p>Each finding rated by what it actually reaches: data exposed, actions an agent can be talked into, and how easily an outsider can trigger it.</p></article>
+      <article class="kx-panel"><h3>Hardening plan</h3><p>Concrete controls in priority order — privilege limits for agents, input and output handling, retrieval safeguards, logging and alerting on suspicious conversations.</p></article>
+      <article class="kx-panel"><h3>Retest</h3><p>After fixes, we run the same attacks again plus fresh variants, and confirm in writing what is closed and what remains.</p></article>
+    </div>
+    <p class="kx-note" style="margin-top:26px">Testing is authorised and scoped to AI systems you own or are permitted to test, agreed in writing before we begin. We do not attack third-party models or other companies' chatbots on your behalf.</p>
+  </section>
+
+  <section aria-label="Frequently asked questions">
+    <span class="eyebrow">Questions</span>
+    <h2>Before you book</h2>
+    <details><summary>We only use a third-party model API. Are we still exposed?</summary><p>Yes. Prompt injection targets your prompts, your data and your tools — the layer you built around the model. That is exactly the layer we test.</p></details>
+    <details><summary>Can guardrails alone fix this?</summary><p>Guardrails help, but they are one control. Least-privilege tools, output handling and monitoring matter as much, and the report ranks them for your setup.</p></details>
+    <details><summary>What does it cost to start?</summary><p>Start with the ₹2,999 consultation. We map your AI surface and scope the test honestly before you commit to an engagement.</p></details>
+    <div class="kx-actions"><a class="btn" href="consultation.html">Book a consultation — ₹2,999</a><a class="btn btn-outline" href="services.html">Compare all eight services</a></div>
+  </section>
 </main>
 
 <footer>
@@ -130,8 +152,8 @@
     </div>
     <div class="footer-column">
       <h4>Contact</h4>
-      <p>Email: contact.kryphex@gmail.com</p>
-      <p>Region: Global Operations</p>
+      <p>Email: <a href="mailto:contact.kryphex@gmail.com">contact.kryphex@gmail.com</a></p>
+      <p>Engagements scoped and agreed in writing</p>
     </div>
     <div class="footer-column">
       <h4>Quick Links</h4>
@@ -140,7 +162,7 @@
       <p><a href="index.html">Home</a></p>
     </div>
   </div>
-  <div class="footer-bottom">© 2026 Kryphex. Enterprise Cybersecurity Solutions.</div>
+  <div class="footer-bottom">© 2026 Kryphex. AI-assisted testing, human-verified findings.</div>
 </footer>
 
 <script>
@@ -164,5 +186,6 @@
 })();
 </script>
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>

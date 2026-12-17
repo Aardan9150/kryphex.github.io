@@ -5,29 +5,24 @@
   <title>Kryphex | Enterprise Cybersecurity</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta name="description" content="Kryphex | Enterprise Cybersecurity — Kryphex cybersecurity: penetration testing, cloud security and threat intelligence.">
+    <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.ico">
+  <meta name="description" content="Your Kryphex home: consultations, security tools and eight services from penetration testing to AI and LLM security.">
   <meta name="theme-color" content="#000000">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
-</head>
-
+  <link rel="stylesheet" href="assets/enhance.css">
 <meta name="google-site-verification" content="zIREGXOj7XWCC5O9V-B55IiUwa1EV3SHu__Sqz1rSFY" />
+</head>
 
 <body class="home-page hamburger-mode elite-ui page-home">
 
 <header>
-  <h1>
-  <a href="home.html" id="homeLogoLink" style="display:flex; align-items:center;">
-    <img src="logo.svg" alt="Kryphex Logo" style="height:28px;">
-  </a>
-</h1>
+  <div class="logo"><a href="home.html" id="homeLogoLink" style="display:flex; align-items:center;" aria-label="Kryphex home"><img src="logo.svg" alt="" width="120" height="28"></a></div>
 
-  <nav id="nav-links">
-    <a href="home.html" class="active" id="homeNavLink">Home</a>
+  <nav id="nav-links" aria-label="Primary">
+    <a href="home.html" class="active" aria-current="page" id="homeNavLink">Home</a>
     <a href="services.html">Services</a>
     <a href="insights.html">Insights</a>
     <a href="about.html">About</a>
@@ -38,210 +33,74 @@
   </nav>
   <div id="authArea" class="header-auth"></div>
 
-  <div class="menu-toggle" onclick="toggleMenu()">&#9776;</div>
+  <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Toggle navigation menu" aria-controls="nav-links" aria-expanded="false">&#9776;</button>
 </header>
 
 <main class="home-stack">
-<section class="hero">
-  <span class="hero-badge">Trusted by growing teams & enterprises</span>
-  <h2>Enterprise Cybersecurity Architecture.</h2>
-  <p>
-    Kryphex delivers structured penetration testing,
-    threat intelligence modeling, and zero-trust infrastructure
-    for organizations operating at scale.
-  </p>
+<section class="hero" aria-labelledby="home-title">
+  <p class="hero-badge">AI-assisted, human-verified</p>
+  <h1 id="home-title">Find the gaps attackers would. Fix them first.</h1>
+  <p class="kx-lede">Welcome back. Kryphex tests web, cloud, identity and AI systems inside a written, authorised scope — then ranks findings by real exploitability so your team fixes what matters first.</p>
 
-  <div class="hero-highlights">
-    <div><strong>98%</strong><span>Issue remediation success</span></div>
-    <div><strong>24/7</strong><span>Security monitoring support</span></div>
-    <div><strong>120+</strong><span>Assessments delivered</span></div>
-  </div>
+  <ul class="hero-highlights" aria-label="Kryphex at a glance">
+    <li><strong>8</strong><span>Security services, incl. AI &amp; LLM security</span></li>
+    <li><strong>₹2,999</strong><span>Structured consultation and scoping</span></li>
+    <li><strong>Evidence</strong><span>Every finding reproduced before reporting</span></li>
+  </ul>
 
   <div class="hero-actions">
-    <button class="btn" onclick="location.href='consultation.html'">
-      Request Consultation
-    </button>
-    <button class="btn-outline" onclick="location.href='index.html'">
-      Back to Landing
-    </button>
+    <a class="btn" href="consultation.html">Request consultation</a>
+    <a class="btn-outline" href="index.html">Back to landing</a>
   </div>
 </section>
 
-<section class="home-value">
+<section class="home-value" aria-labelledby="quick-actions-title">
   <div class="container">
-    <h3>Security outcomes, not just reports.</h3>
+    <h2 id="quick-actions-title">Pick up where you left off</h2>
+    <div class="kx-grid">
+      <article class="kx-panel"><h3><a href="tools/my-consultations.html">My consultations</a></h3><p>Track consultation requests and their status against your account.</p></article>
+      <article class="kx-panel"><h3><a href="tools/">Security tools</a></h3><p>Browser-based utilities for hashing, JWT inspection, password checks and more.</p></article>
+      <article class="kx-panel"><h3><a href="ai-security.html">AI exposure self-check</a></h3><p>Sixty seconds to gauge prompt-injection and data-leakage exposure in your AI features.</p></article>
+      <article class="kx-panel"><h3><a href="profile.html">Profile and settings</a></h3><p>Manage your account details and preferences.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="home-value" aria-labelledby="outcomes-title">
+  <div class="container">
+    <h2 id="outcomes-title">Security outcomes, not just reports.</h2>
     <div class="value-grid">
       <article class="value-card">
-        <h4>Attack Surface Reduction</h4>
-        <p>
-          Identify weak points across apps, infra, and identity layers,
-          then harden critical paths first.
-        </p>
+        <h3>Attack surface reduction</h3>
+        <p>Identify weak points across applications, infrastructure and identity, then harden the critical paths first. Start with <a href="services.html">the eight services</a>.</p>
       </article>
       <article class="value-card">
-        <h4>Board-Ready Risk Clarity</h4>
-        <p>
-          Translate technical findings into business impact and priority-driven
-          remediation roadmaps.
-        </p>
+        <h3>Board-ready risk clarity</h3>
+        <p>Technical findings translated into business impact, with a priority-driven remediation roadmap leadership can fund.</p>
       </article>
       <article class="value-card">
-        <h4>Zero-Trust by Design</h4>
-        <p>
-          Deploy identity-centric access controls, segmentation, and continuous
-          verification to contain threats.
-        </p>
+        <h3>Zero trust by design</h3>
+        <p>Identity-centric access, segmentation and continuous verification, sequenced in phases your team can deliver. Read the <a href="insights.html">zero-trust insight</a>.</p>
       </article>
     </div>
   </div>
 </section>
 
 <style>
-  .home-page {
-    background: radial-gradient(circle at 10% 0%, #ebf2ff 0%, #f5f7fa 50%, #ffffff 100%);
-  }
-
-  .home-page .hero {
-    position: relative;
-    padding: 180px 20px 130px;
-    background: linear-gradient(135deg, #07132e 0%, #0b2a66 45%, #0b3b89 100%);
-    overflow: hidden;
-  }
-
-  .home-page .hero::before {
-    content: "";
-    position: absolute;
-    width: 520px;
-    height: 520px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(120, 176, 255, 0.28), transparent 65%);
-    top: -240px;
-    right: -120px;
-  }
-
-  .hero-badge {
-    display: inline-block;
-    margin-bottom: 16px;
-    padding: 8px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 999px;
-    font-size: 12px;
-    letter-spacing: 0.4px;
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .hero-highlights {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 30px;
-    width: min(100%, 860px);
-  }
-
-  .hero-highlights div {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    padding: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.06);
-  }
-
-  .hero-highlights strong {
-    font-size: 30px;
-    font-weight: 700;
-  }
-
-  .hero-highlights span {
-    font-size: 13px;
-    opacity: 0.85;
-  }
-
-  .hero-actions {
-    margin-top: 28px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px;
-  }
-
-  .hero-actions .btn,
-  .hero-actions .btn-outline {
-    margin-top: 0;
-    min-width: 220px;
-  }
-
-  @media (max-width: 900px) {
-    .hero-highlights {
-      grid-template-columns: 1fr;
-      width: min(100%, 320px);
-    }
-  }
-
-  .home-value {
-    padding: 90px 20px;
-    background: transparent;
-  }
-
-  .home-value h3 {
-    margin-bottom: 26px;
-  }
-
-  .value-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  .value-card {
-    background: #fff;
-    border-radius: 14px;
-    box-shadow: 0 10px 24px rgba(8, 36, 82, 0.08);
-    padding: 26px;
-    border: 1px solid #e7eefb;
-  }
-
-  .value-card h4 {
-    margin: 0 0 12px;
-    color: #0b2a66;
-    font-size: 19px;
-  }
-
-  .value-card p {
-    margin: 0;
-    color: #334155;
-    line-height: 1.6;
-    font-size: 15px;
-  }
-
-  .home-page .footer-container {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 40px;
-  }
-
-  .home-page .footer-column {
-    width: auto;
-    flex: 1;
-    min-width: 220px;
-  }
-
-  @media (max-width: 900px) {
-    .home-page .footer-container {
-      flex-direction: column;
-      gap: 22px;
-    }
-
-    .home-page .footer-column {
-      width: 100%;
-    }
-  }
-
+  .home-page .hero{position:relative;padding:clamp(72px,10vw,130px) 20px clamp(56px,8vw,96px);background:radial-gradient(900px 480px at 12% -10%,rgba(214,178,94,.14),transparent 58%),#000;overflow:hidden;text-align:center}
+  .hero-badge{display:inline-block;margin-bottom:16px;padding:8px 14px;border:1px solid rgba(214,178,94,.45);border-radius:999px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--kx-brass)}
+  .hero-highlights{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:34px auto 0;width:min(100%,860px)}
+  .hero-highlights li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 12px;border:1px solid var(--kx-line);border-top:2px solid var(--kx-brass);background:var(--kx-panel)}
+  .hero-highlights strong{font-family:'Fraunces',Georgia,serif;font-size:30px;font-weight:560;color:var(--kx-brass)}
+  .hero-highlights span{font-size:13px;color:var(--kx-bone-dim)}
+  .hero-actions{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+  .hero-actions .btn,.hero-actions .btn-outline{min-width:220px}
+  .home-value{padding:clamp(44px,7vw,80px) 20px}
+  .value-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .value-card{background:linear-gradient(180deg,var(--kx-panel2),var(--kx-panel));border:1px solid var(--kx-line);border-top:2px solid var(--kx-brass);padding:26px}
+  .value-card h3{margin:0 0 12px}
+  .value-card p{margin:0;line-height:1.6}
+  @media(max-width:900px){.hero-highlights{grid-template-columns:1fr;width:min(100%,340px)}}
 </style>
 
 <!-- ================= FOOTER ================= -->
@@ -258,8 +117,8 @@
 
     <div class="footer-column">
       <h4>Contact</h4>
-      <p>Email: contact.kryphex@gmail.com</p>
-      <p>Business Inquiries: +91 8866553925</p>
+      <p>Email: <a href="mailto:contact.kryphex@gmail.com">contact.kryphex@gmail.com</a></p>
+      <p>Business inquiries: <a href="tel:+918866553925">+91 8866553925</a></p>
       <p>Region: Global Operations</p>
     </div>
 
@@ -271,10 +130,10 @@
   </div>
 
   <div class="footer-bottom">
-    Â© 2026 Kryphex. Enterprise Cybersecurity Solutions.
+    © 2026 Kryphex. Enterprise Cybersecurity Solutions.
   </div>
-</footer>
 </main>
+</footer>
 
 <!-- ================= SCRIPTS ================= -->
 
@@ -313,6 +172,7 @@ if (homeLogoLink) {
 </script>
 
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>
 

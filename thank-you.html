@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Consultation Scheduled</title>
@@ -6,11 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <meta name="description" content="Kryphex | Consultation Scheduled — Kryphex cybersecurity: penetration testing, cloud security and threat intelligence.">
+  <meta name="description" content="Your Kryphex consultation request is in. What happens next and how to prepare.">
   <meta name="theme-color" content="#000000">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
 </head>
 <body class="elite-ui page-thank-you">
 
@@ -39,30 +40,40 @@
   <div id="authArea" class="header-auth"></div>
 </header>
 
+<main id="main">
 <section class="hero">
-  <h2>Consultation Request Received</h2>
-  <p>
-    Our security team will review your submission and respond within
-    24 business hours.
+  <h2>Request received. Thank you.</h2>
+  <p class="kx-lede">
+    Your consultation request is saved. If you picked a time in the scheduler,
+    the confirmation goes to your email — check spam if it has not arrived.
+    If anything looks wrong, write to
+    <a href="mailto:contact.kryphex@gmail.com">contact.kryphex@gmail.com</a>.
   </p>
 </section>
 
 <section>
   <div class="container" style="text-align:center;">
 
-    <div class="card">
-      <h3>What Happens Next?</h3>
-      <p>
-        1. Initial infrastructure review<br><br>
-        2. Risk profile assessment<br><br>
-        3. Tailored security roadmap discussion<br><br>
-        4. Implementation planning
-      </p>
+    <div class="card" style="text-align:left">
+      <h3>What happens next</h3>
+      <ol class="kx-list">
+        <li><strong>We read your request</strong> and prepare around the systems and worries you described.</li>
+        <li><strong>We meet at your chosen time</strong> and map your exposure together — no credentials needed, ever.</li>
+        <li><strong>You leave with priorities:</strong> what to fix first, what can wait, and a scoped proposal only if an engagement makes sense.</li>
+      </ol>
+      <h3 style="margin-top:26px">Worth having handy</h3>
+      <ul class="kx-list">
+        <li>A rough list of your main applications, cloud accounts or AI features</li>
+        <li>Any deadline driving this — a launch, audit or customer questionnaire</li>
+        <li>Recent incidents or audit findings you are comfortable discussing</li>
+      </ul>
     </div>
 
-    <button class="btn" onclick="location.href='index.html'">
-      Return to Homepage
-    </button>
+    <div class="kx-actions" style="justify-content:center">
+      <a class="btn" href="index.html">Return to homepage</a>
+      <a class="btn btn-outline" href="services.html">Browse the eight services</a>
+      <a class="btn btn-outline" href="insights.html">Read field notes</a>
+    </div>
 
   </div>
 </section>
@@ -73,13 +84,16 @@ function toggleDarkMode() {
 }
 </script>
 
+</main>
+
 <footer>
-  Â© 2026 Kryphex. Enterprise Cybersecurity Solutions.
+  © 2026 Kryphex. All rights reserved.
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/auth.js"></script>
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>
 

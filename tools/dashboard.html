@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Security Dashboard</title>
@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/enhance.css">
 </head>
 <body class="elite-ui page-tools-dashboard">
 <header>
@@ -36,8 +37,19 @@
   </div>
 
   <div class="dashboard-content">
-    <h2>Welcome to Kryphex Security Toolkit</h2>
-    <p>Select a tool from the left panel.</p>
+    <h2>Kryphex Security Toolkit</h2>
+    <p class="kx-lede">Every free tool in one place. Pick from the sidebar, or start from the summaries below — each one states what the tool does and where your data goes.</p>
+    <div class="kx-grid">
+      <div class="kx-panel"><h3>Password Analyzer</h3><p>Instant complexity rating with an honest explanation of its limits. Runs in your browser.</p><div class="kx-actions"><a class="btn" href="password-checker.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>Password Generator</h3><p>Random 16-character passwords, generated locally and stored nowhere.</p><div class="kx-actions"><a class="btn" href="password-generator.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>Base64 Tool</h3><p>Encode and decode Base64 text. Encoding, not encryption.</p><div class="kx-actions"><a class="btn" href="base64-tool.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>SHA-256 Generator</h3><p>Hash text with your browser's Web Crypto API for integrity checks.</p><div class="kx-actions"><a class="btn" href="hash-generator.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>IP Viewer</h3><p>Your public IP address, via a third-party lookup that necessarily sees it.</p><div class="kx-actions"><a class="btn" href="ip-viewer.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>JWT Decoder</h3><p>Read token payload claims. Decoding only — signatures are not verified.</p><div class="kx-actions"><a class="btn" href="jwt-decoder.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>Scan Simulation</h3><p>An illustrative example of a scan report. It does not scan anything.</p><div class="kx-actions"><a class="btn" href="vulnerability-sim.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>Pro Tools</h3><p>Client tooling in preparation. Nothing to unlock or pay for today.</p><div class="kx-actions"><a class="btn" href="pro-tools.html">Read more</a></div></div>
+    </div>
+    <p class="kx-note">Privacy: these tools need no account. All except the IP viewer run entirely in your browser; the IP viewer asks a third-party service what address your request came from, and says so on its page. Signed-in pages — <a href="my-consultations.html">my consultations</a> and <a href="history.html">scan history</a> — load your own data from your Kryphex account.</p>
   </div>
 
 </div>
@@ -46,6 +58,7 @@
 <script src="../js/auth.js"></script>
 
 <script src="../assets/theme.js" defer></script>
+  <script src="../assets/enhance.js" defer></script>
 </body>
 </html>
 

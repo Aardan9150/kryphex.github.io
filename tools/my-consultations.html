@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>My Consultations | Kryphex</title>
@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/enhance.css">
 </head>
 <body class="elite-ui page-tools-my-consultations">
 <header>
@@ -20,15 +21,26 @@
   <div id="authArea" class="header-auth"></div>
 </header>
 
-<h2 style="text-align:center;margin-top:40px;">
-My Consultation Requests
-</h2>
+<section class="hero">
+  <h2>My Consultation Requests</h2>
+  <p class="kx-lede">Every consultation request you have sent Kryphex, with its current status, newest first.</p>
+  <p>Each entry shows the service you asked about, when you sent it, and where it stands. New requests start as pending and update as we review them. If the list is empty, you have not sent a request yet — you can start one below. If you are redirected to login, sign in and return here.</p>
+  <div class="kx-actions"><a class="btn" href="../consultation.html">New consultation request</a><a class="btn-outline" href="history.html">Scan history</a><a class="btn-outline" href="index.html">All tools</a></div>
+</section>
 
-<div class="container" id="list"></div>
+<div class="container" id="list" aria-live="polite"></div>
+
+<section>
+  <div class="container">
+    <p class="kx-note">Privacy: this page requires sign-in and loads your requests from Kryphex's Supabase backend, filtered to your account. Only requests tied to your account are shown.</p>
+  </div>
+</section>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+const escHtml = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
 const supabaseClient = supabase.createClient(
   "https://xvtnnszvfbirixppbdtl.supabase.co",
   "sb_publishable_pQJ3E0t7j34sImItSqxn6Q_jLBGuasq"
@@ -63,10 +75,10 @@ async function loadConsultations() {
     const div = document.createElement("div");
     div.className = "card";
     div.innerHTML = `
-      <strong>Service:</strong> ${item.service}<br>
-      <strong>Status:</strong> ${item.status}<br>
+      <strong>Service:</strong> ${escHtml(item.service)}<br>
+      <strong>Status:</strong> ${escHtml(item.status)}<br>
       <strong>Date:</strong> ${new Date(item.created_at).toLocaleString()}<br><br>
-      ${item.message}
+      ${escHtml(item.message)}
     `;
     container.appendChild(div);
   });
@@ -79,6 +91,7 @@ loadConsultations();
 <script src="../js/auth.js"></script>
 
 <script src="../assets/theme.js" defer></script>
+  <script src="../assets/enhance.js" defer></script>
 </body>
 </html>
 

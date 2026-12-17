@@ -231,7 +231,7 @@
     .auth-sub {
       margin: 3px 0 0;
       font-size: 12px;
-      color: #64748b;
+      color: #8a877d;
     }
 
     .auth-action {
@@ -463,10 +463,49 @@
       }
     }
   </style>
-  <meta name="description" content="Kryphex | Early Access Program — Kryphex cybersecurity: penetration testing, cloud security and threat intelligence.">
+  <meta name="description" content="Request early access to new Kryphex security capabilities and tell us what you would test first.">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
+  <style>
+    /* Enhancement overrides: force the black/gold system over legacy inline CSS */
+    body.page-early-access{background:radial-gradient(1000px 520px at 12% -10%,rgba(214,178,94,.12),transparent 58%),#000!important;color:#f4f1e8!important;font-family:'Archivo',system-ui,sans-serif!important}
+    body.page-early-access::before,body.page-early-access::after{display:none!important}
+    body.page-early-access .header{background:rgba(0,0,0,.92)!important;border-bottom:1px solid rgba(214,178,94,.3)!important;backdrop-filter:blur(14px)}
+    body.page-early-access .nav a,body.page-early-access .login{color:#f4f1e8!important}
+    body.page-early-access .nav a:hover,body.page-early-access .login:hover{color:#d6b25e!important}
+    body.page-early-access .signup{background:#d6b25e!important;color:#17150f!important;border-radius:3px!important}
+    body.page-early-access .signup:hover{background:#e8c87e!important}
+    body.page-early-access .hero{background:none!important;min-height:auto!important;padding-top:150px!important;padding-bottom:30px!important}
+    body.page-early-access .hero h1{font-family:'Fraunces',Georgia,serif!important;font-weight:560;color:#f4f1e8!important}
+    body.page-early-access .hero h1 em{color:#d6b25e;font-style:italic}
+    body.page-early-access .hero p{color:#b8b4a8!important}
+    body.page-early-access .btn-primary{background:#d6b25e!important;color:#17150f!important;border:1px solid #d6b25e!important;border-radius:3px!important;box-shadow:none!important}
+    body.page-early-access .btn-primary:hover{background:#e8c87e!important}
+    body.page-early-access .btn-secondary{background:transparent!important;color:#f4f1e8!important;border:1px solid rgba(244,241,232,.35)!important;border-radius:3px!important}
+    body.page-early-access .btn-secondary:hover{border-color:#d6b25e!important;color:#d6b25e!important}
+    body.page-early-access .panel{background:#0a0a0a!important;border:1px solid rgba(244,241,232,.14)!important;border-top:2px solid #d6b25e!important;border-radius:3px!important;box-shadow:none!important}
+    body.page-early-access .panel h3{color:#f4f1e8!important;font-family:'Fraunces',Georgia,serif!important;font-weight:560}
+    body.page-early-access .panel p{color:#b8b4a8!important}
+    body.page-early-access .panel label{color:#f4f1e8!important}
+    body.page-early-access .panel input,body.page-early-access .panel select{background:#000!important;border:1px solid rgba(244,241,232,.3)!important;border-radius:3px!important;color:#f4f1e8!important;min-height:48px}
+    body.page-early-access .panel input:focus,body.page-early-access .panel select:focus{border-color:#d6b25e!important;box-shadow:0 0 0 3px rgba(214,178,94,.16)!important;outline:none!important}
+    body.page-early-access .success-message{background:rgba(214,178,94,.12)!important;color:#e8c87e!important;border:1px solid rgba(214,178,94,.45);border-radius:3px!important}
+    body.page-early-access .index-footer{background:#050505!important;border-top:1px solid rgba(214,178,94,.3)!important;color:#b8b4a8!important}
+    body.page-early-access .index-footer .col{background:#0a0a0a!important;border:1px solid rgba(244,241,232,.12)!important;border-radius:3px!important}
+    body.page-early-access .index-footer h4{color:#d6b25e!important}
+    body.page-early-access .index-footer p,body.page-early-access .index-footer a{color:#b8b4a8!important}
+    body.page-early-access .index-footer a:hover{color:#d6b25e!important}
+    body.page-early-access .index-footer-bottom{border-top:1px solid rgba(244,241,232,.14)!important;color:#8a877d!important}
+    body.page-early-access .auth-profile-trigger{background:#0a0a0a!important;border:1px solid rgba(244,241,232,.25)!important;color:#f4f1e8!important;border-radius:3px!important}
+    body.page-early-access .auth-avatar{background:#d6b25e!important;color:#17150f!important}
+    body.page-early-access .auth-dropdown{background:#0a0a0a!important;border:1px solid rgba(214,178,94,.35)!important;border-radius:3px!important}
+    body.page-early-access .auth-name{color:#f4f1e8!important}
+    body.page-early-access .auth-action{background:#000!important;border:1px solid rgba(244,241,232,.2)!important;color:#f4f1e8!important;border-radius:3px!important}
+    body.page-early-access .auth-action.danger{color:#e88!important;border-color:rgba(238,136,136,.4)!important;background:#000!important}
+    @media(max-width:900px){body.page-early-access .hero{padding-top:120px!important}}
+  </style>
 </head>
 
 <body class="elite-ui page-early-access">
@@ -492,14 +531,17 @@
 </header>
 
 <!-- EARLY ACCESS HERO SECTION (uses your .hero class) -->
+<main id="main">
 <section class="hero">
-  <h1>Be the first to secure<br>the future with Kryphex</h1>
+  <h1>Help shape what Kryphex<br>builds <em>next</em></h1>
   <p>
-    Join a private group of security leaders, pentesters, and CISOs getting early access to our next-gen threat intelligence platform.
+    Kryphex is built in the open, one capability at a time. Request early access
+    to try new security tooling before it is announced, tell us what breaks,
+    and tell us what you would actually use. No hype, no obligation.
   </p>
   <div class="cta">
-    <a href="#waitlist-panel" class="btn-primary">Secure Early Access →</a>
-    <a href="consultation.html" class="btn-secondary">Talk to an expert</a>
+    <a href="#waitlist-panel" class="btn-primary">Request early access</a>
+    <a href="consultation.html" class="btn-secondary">Book a consultation instead</a>
   </div>
 </section>
 
@@ -507,40 +549,40 @@
 <section class="overview">
   <div class="overview-grid">
     <article class="panel">
-      <h3>🛡️ Zero-day detection</h3>
-      <p>AI-powered behavioral analysis catches exploits before signatures exist. Tested against MITRE ATT&CK.</p>
+      <h3>Test before it ships</h3>
+      <p>Try new Kryphex checks and tools while they are still being shaped, on systems you own or are authorised to test.</p>
     </article>
     <article class="panel">
-      <h3>⚡ Sub‑millisecond response</h3>
-      <p>Edge-deployed sensors block threats in real time without latency. No impact on user experience.</p>
+      <h3>Direct feedback line</h3>
+      <p>What confused you, what missed, what you wish existed — early-access feedback goes straight into what gets built next.</p>
     </article>
     <article class="panel">
-      <h3>🔗 Air‑gapped deployment</h3>
-      <p>Run fully offline. Your data never leaves your infrastructure. Perfect for defense, finance, and critical infrastructure.</p>
+      <h3>Honest scope</h3>
+      <p>Early access means unfinished. We will tell you plainly what a capability does today and what it does not do yet.</p>
     </article>
     <article class="panel">
-      <h3>📊 CISO dashboard</h3>
-      <p>Executive-level risk scoring, compliance reporting (SOC2, ISO27001, GDPR), and attack surface visualization.</p>
+      <h3>Security-first handling</h3>
+      <p>Your details are used only to contact you about early access. Never send credentials, keys or client data through this form.</p>
     </article>
     <article class="panel">
-      <h3>🎁 Exclusive launch pricing</h3>
-      <p>Lock in 50% off your first year and priority support. Only for early access members.</p>
+      <h3>Prefer a conversation?</h3>
+      <p>If you have a live exposure today, skip the waitlist: a ₹2,999 consultation maps it now, and early access can follow.</p>
     </article>
     <article class="panel" id="waitlist-panel">
-      <h3>📋 Request early access</h3>
-      <p style="margin-bottom: 16px;">No commitment. We'll contact you within 48h with next steps.</p>
+      <h3>Request early access</h3>
+      <p style="margin-bottom: 16px;">No commitment and no spam. Tell us who you are and we will write back with next steps as places open.</p>
       <form id="early-access-form" action="https://formspree.io/f/YOUR_FORM_ID_HERE" method="POST">
-        <label>Full name *</label>
-        <input type="text" name="name" required>
+        <label for="ea-name">Full name *</label>
+        <input id="ea-name" type="text" name="name" autocomplete="name" required>
 
-        <label>Work email *</label>
-        <input type="email" name="email" required>
+        <label for="ea-email">Work email *</label>
+        <input id="ea-email" type="email" name="email" autocomplete="email" required>
 
-        <label>Company / Organization</label>
-        <input type="text" name="company">
+        <label for="ea-company">Company / Organization</label>
+        <input id="ea-company" type="text" name="company" autocomplete="organization">
 
-        <label>Role</label>
-        <select name="role">
+        <label for="ea-role">Role</label>
+        <select id="ea-role" name="role">
           <option value="">Select</option>
           <option>CISO / Security Director</option>
           <option>Security Engineer</option>
@@ -550,20 +592,22 @@
           <option>Other</option>
         </select>
 
-        <button type="submit" class="btn-primary" style="width:100%; margin-top: 8px;">Secure my spot →</button>
-        <div id="form-success" class="success-message">✅ You're on the list! We'll email you within 48 hours.</div>
-        <p style="font-size: 12px; margin-top: 12px; color: #64748b;">By submitting, you agree to our <a href="/privacy.html" style="color:#2563eb;">Privacy Policy</a>. No spam.</p>
+        <button type="submit" class="btn-primary" style="width:100%; margin-top: 8px;">Request early access</button>
+        <div id="form-success" class="success-message" role="status" aria-live="polite">Request received. We will email you with next steps as places open.</div>
+        <p style="font-size: 12px; margin-top: 12px; color: #8a877d;">By submitting, you agree to our <a href="privacy-policy.html">Privacy Policy</a>. No spam.</p>
       </form>
     </article>
   </div>
 </section>
 
 <!-- FOOTER (exact copy from index.html) -->
+</main>
+
 <footer class="index-footer">
   <div class="index-footer-grid">
     <div class="col">
       <h4>Kryphex</h4>
-      <p>Enterprise-focused cybersecurity operations and architecture strategy.</p>
+      <p>Penetration testing, cloud security, threat intelligence and AI security — AI-assisted delivery, human-verified findings.</p>
     </div>
     <div class="col">
       <h4>Navigation</h4>
@@ -579,7 +623,7 @@
       <p><a href="auth/signup.html">Create Account</a></p>
     </div>
   </div>
-  <div class="index-footer-bottom">© 2026 Kryphex. Enterprise Cybersecurity Solutions.</div>
+  <div class="index-footer-bottom">© 2026 Kryphex. All rights reserved.</div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -750,7 +794,7 @@
           successDiv.style.display = 'block';
           setTimeout(() => { successDiv.style.display = 'none'; }, 6000);
         } else {
-          alert("Error. Please email hello@kryphex.com directly.");
+          alert("Error. Please email contact.kryphex@gmail.com directly.");
         }
       } catch (err) {
         alert("Network error. Please try again.");
@@ -761,5 +805,6 @@
 <script src="js/pwa.js"></script>
 
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>

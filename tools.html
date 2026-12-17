@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Security Tools</title>
@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
 </head>
 <body class="hamburger-mode subpage-layout tools-page-vertical elite-ui page-tools">
 
@@ -34,16 +35,37 @@
 
 <section class="hero">
   <h2>Security Tools</h2>
-  <p>Lightweight cybersecurity utilities built for awareness and risk assessment.</p>
+  <p class="kx-lede">Small, honest utilities for everyday security checks — most run entirely in your browser, and each one says plainly where it does not. No account needed for the tools below.</p>
 </section>
 
 <section>
   <div class="container">
     <div class="card">
       <h3>Password Strength Analyzer</h3>
-      <input type="password" id="passwordInput" placeholder="Enter password">
-      <p id="strengthResult"></p>
+      <p>Start typing and the rating updates instantly. It is a simple heuristic — length over 8 characters, an uppercase letter, a digit and a symbol each add a point. It does not check breach databases and cannot tell whether a password has been reused, so treat the rating as a rough guide, not a guarantee.</p>
+      <label for="passwordInput">Password to check</label>
+      <input type="password" id="passwordInput" placeholder="Enter password" autocomplete="off" aria-describedby="strengthResult">
+      <p id="strengthResult" aria-live="polite"></p>
+      <p class="kx-note">Privacy: the check runs in your browser. The password you type is not sent to Kryphex or stored anywhere. Still, never type a real password into any website you do not trust — including this one; try a made-up example first.</p>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h3>The full toolkit</h3>
+    <p class="kx-lede">Every tool, what it actually does, and whether it needs an account.</p>
+    <div class="kx-grid">
+      <div class="kx-panel"><h3>Password Generator</h3><p>Creates a random 16-character password in your browser.</p><div class="kx-actions"><a class="btn" href="tools/password-generator.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>Base64 Encoder / Decoder</h3><p>Convert text to and from Base64 for debugging and transport. Encoding, not encryption.</p><div class="kx-actions"><a class="btn" href="tools/base64-tool.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>SHA-256 Hash Generator</h3><p>Fingerprint text with SHA-256 using your browser's built-in crypto.</p><div class="kx-actions"><a class="btn" href="tools/hash-generator.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>JWT Decoder</h3><p>Read the payload claims inside a JSON Web Token. Decoding only — it does not verify signatures.</p><div class="kx-actions"><a class="btn" href="tools/jwt-decoder.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>Public IP Viewer</h3><p>Shows the public IP address your connection presents to the internet.</p><div class="kx-actions"><a class="btn" href="tools/ip-viewer.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>Vulnerability Scan Simulation</h3><p>An illustrative walkthrough of what a scan report looks like. It does not scan anything.</p><div class="kx-actions"><a class="btn" href="tools/vulnerability-sim.html">Open tool</a></div></div>
+      <div class="kx-panel"><h3>Toolkit Dashboard</h3><p>All tools in one sidebar, for quick switching.</p><div class="kx-actions"><a class="btn" href="tools/dashboard.html">Open dashboard</a></div></div>
+      <div class="kx-panel"><h3>Your account</h3><p>Signed-in pages: your consultation requests and saved scan history, loaded from your Kryphex account.</p><div class="kx-actions"><a class="btn" href="tools/my-consultations.html">My consultations</a><a class="btn-outline" href="tools/history.html">Scan history</a></div></div>
+    </div>
+    <p class="kx-note">These utilities are for awareness and quick checks. They are not a substitute for a proper assessment — if you need your systems actually tested, <a href="consultation.html">book a consultation</a>.</p>
   </div>
 </section>
 
@@ -59,7 +81,7 @@ document.getElementById("passwordInput").addEventListener("input", function() {
 
   const levels = ["Weak", "Moderate", "Strong", "Very Strong"];
   document.getElementById("strengthResult").innerText =
-    value.length === 0 ? "" : "Strength: " + levels[score - 1];
+    value.length === 0 ? "" : "Strength: " + levels[Math.max(score,1) - 1];
 });
 
 function toggleMenu() {
@@ -72,6 +94,7 @@ function toggleMenu() {
 <script src="js/auth.js?v=3"></script>
 
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>
 

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Base64 Tool</title>
@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/enhance.css">
 </head>
 <body class="elite-ui page-tools-base64-tool">
 
@@ -24,22 +25,38 @@
 
 <section class="hero">
   <h2>Base64 Encoder / Decoder</h2>
+  <p class="kx-lede">Convert text to Base64 and back — the encoding used to carry binary or structured data safely through email, JSON, URLs and config files.</p>
 </section>
 
 <section>
   <div class="container">
     <div class="card">
-      <textarea id="inputText" placeholder="Enter text"></textarea>
+      <p><strong>How to use:</strong> paste text and choose <em>Encode</em>, or paste a Base64 string and choose <em>Decode</em>. Try it with <code>Kryphex security</code> — it encodes to <code>S3J5cGhleCBzZWN1cml0eQ==</code>.</p>
+      <label for="inputText">Text or Base64 string</label>
+      <textarea id="inputText" placeholder="Enter text" spellcheck="false" autocomplete="off"></textarea>
 
       <div style="margin-top:15px;">
         <button class="btn" onclick="encode()">Encode</button>
         <button class="btn-outline" onclick="decode()">Decode</button>
       </div>
 
-      <p id="outputText" style="margin-top:20px;"></p>
+      <p id="outputText" style="margin-top:20px;word-break:break-all;" aria-live="polite"></p>
+      <button type="button" class="btn-outline" aria-label="Copy Base64 result to clipboard" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('outputText').innerText)">Copy result</button>
     </div>
   </div>
 </section>
+
+<section>
+  <div class="container">
+    <div class="kx-grid">
+      <div class="kx-panel"><h3>Encoding is not encryption</h3><p>Base64 is reversible by anyone — it hides nothing. Never use it to protect passwords, tokens or personal data. If you find Base64 in a suspicious email or script, decoding it here is a safe way to see what it contains.</p></div>
+      <div class="kx-panel"><h3>Good to know</h3><ul class="kx-list"><li>Output grows by roughly a third compared with the input.</li><li>This tool handles plain (Latin-1) text; characters outside that range, such as most emoji, will fail to encode.</li><li>Invalid Base64 on decode is reported rather than guessed at.</li></ul></div>
+    </div>
+    <p class="kx-note">Privacy: encoding and decoding happen in your browser. Nothing you paste is sent to Kryphex or stored.</p>
+  </div>
+</section>
+
+<section><div class="container"><h3>Related tools</h3><div class="kx-actions"><a class="btn-outline" href="jwt-decoder.html">JWT Decoder</a><a class="btn-outline" href="hash-generator.html">SHA-256 Generator</a><a class="btn-outline" href="index.html">All tools</a></div></div></section>
 
 <script>
 function encode() {
@@ -60,6 +77,7 @@ function decode() {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/auth.js"></script>
 <script src="../assets/theme.js" defer></script>
+  <script src="../assets/enhance.js" defer></script>
 </body>
 </html>
 

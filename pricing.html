@@ -1,51 +1,75 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <title>Kryphex | Pricing</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-  <meta name="description" content="Kryphex | Pricing — Kryphex cybersecurity: penetration testing, cloud security and threat intelligence.">
+  <meta name="description" content="Kryphex pricing: a ₹2,999 structured consultation, then fixed, scoped proposals for testing and security programmes. No invented price lists.">
   <meta name="theme-color" content="#000000">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/enhance.css">
 </head>
 <body class="subpage-layout elite-ui page-pricing">
 
 <header>
-  <h1>
-    <a href="home.html" style="display:flex; align-items:center;">
-      <img src="logo.svg" alt="Kryphex Logo" style="height:28px;">
-    </a>
-  </h1>
-  <nav id="nav-links">
+  <div class="logo"><a href="home.html" style="display:flex; align-items:center;" aria-label="Kryphex home"><img src="logo.svg" alt="" width="120" height="28"></a></div>
+  <nav id="nav-links" aria-label="Primary">
     <a href="platform.html">Platform</a>
     <a href="security.html">Security</a>
     <a href="resources.html">Resources</a>
-    <a href="pricing.html" class="active">Pricing</a>
+    <a href="pricing.html" class="active" aria-current="page">Pricing</a>
     <a href="home.html">Home</a>
   </nav>
   <div id="authArea" class="header-auth"></div>
 </header>
+<main id="main">
 
-<section class="hero">
-  <h2>Pricing</h2>
-  <p>Transparent engagement models for audits, testing, and ongoing enterprise security programs.</p>
+<section class="hero" aria-labelledby="pricing-title">
+  <p class="eyebrow">Pricing</p>
+  <h1 id="pricing-title">One fixed price. Then a scoped proposal.</h1>
+  <p class="kx-lede">Security work priced from a template is security work scoped from a template. Kryphex starts with a fixed-fee consultation, then quotes your engagement against your actual systems and risk.</p>
 </section>
 
-<section>
+<section aria-labelledby="consultation-price-title">
   <div class="container">
-    <div class="card">
-      <h3>Enterprise Consultation</h3>
-      <p>Starting from Rs 2,999 for an initial structured consultation and scoping session.</p>
-      <div class="cta-row">
-        <button class="btn" onclick="window.location.href='consultation.html'">Book Consultation</button>
-      </div>
-    </div>
+    <article class="kx-panel">
+      <h2 id="consultation-price-title">Enterprise consultation — ₹2,999</h2>
+      <p>A structured scoping session covering your environment, where exposure is most likely, which of the <a href="services.html">eight services</a> fits, and what a fixed engagement proposal would include.</p>
+      <ul class="kx-list">
+        <li>Review of your applications, cloud, identity and AI surface</li>
+        <li>Prioritised view of likely exposure and first fixes</li>
+        <li>A written, fixed proposal for any follow-on engagement</li>
+      </ul>
+      <div class="kx-actions"><a class="btn" href="consultation.html">Book the consultation</a></div>
+    </article>
   </div>
 </section>
 
+<section aria-labelledby="quote-title">
+  <div class="container">
+    <h2 id="quote-title">What shapes an engagement quote</h2>
+    <div class="kx-table-wrap"><table>
+      <caption class="kx-note">Factors that determine a fixed proposal after consultation</caption>
+      <thead><tr><th scope="col">Factor</th><th scope="col">Why it matters</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Scope size</th><td>Number of applications, APIs, cloud accounts, identities or AI features in the authorised scope.</td></tr>
+        <tr><th scope="row">Depth</th><td>Surface review versus deep, chained-attack testing with full evidence and retest.</td></tr>
+        <tr><th scope="row">Continuity</th><td>One-off assessment versus ongoing attack-surface monitoring and remediation tracking.</td></tr>
+        <tr><th scope="row">Timeline</th><td>Standard scheduling versus compressed delivery for an audit or launch deadline.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="kx-note">We do not publish invented per-service prices. If a number is on this page, it is a number we will honour.</p>
+    <h3>Questions</h3>
+    <details><summary>Is the consultation fee adjusted against an engagement?</summary><p>Ask during scoping — terms are confirmed in writing in your proposal before you commit to anything further.</p></details>
+    <details><summary>Can we start smaller than a full assessment?</summary><p>Yes. The consultation exists to find the smallest useful first step, which may be a single application, one cloud account, or your AI feature alone.</p></details>
+    <div class="kx-actions"><a class="btn" href="consultation.html">Start with ₹2,999</a><a class="btn-outline" href="services.html">Compare services</a></div>
+  </div>
+</section>
+
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/auth.js"></script>
 <script>
@@ -53,6 +77,7 @@ protectPage("/auth/login.html");
 </script>
 
 <script src="assets/theme.js" defer></script>
+  <script src="assets/enhance.js" defer></script>
 </body>
 </html>
 

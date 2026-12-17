@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -10,15 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
     <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/enhance.css">
 </head>
 <body>
   <main class="shell">
     <aside class="side">
       <div class="acct">
-        <div id="settingsAvatar" class="av">U</div>
+        <div id="settingsAvatar" class="av" aria-hidden="true">U</div>
         <div><strong id="settingsName">User</strong><span>Personal account</span></div>
       </div>
-      <div class="grp">
+      <nav class="grp" aria-label="Settings">
         <div class="gtitle">Settings</div>
         
         <a class="nav" href="account.html">Account</a>
@@ -26,21 +27,22 @@
         <a class="nav" href="accessibility.html">Accessibility</a>
         <a class="nav" href="notifications.html">Notifications</a>
         <a class="nav" href="security.html">Security</a>
-        <a class="nav active" href="sessions.html">Sessions</a>
+        <a class="nav active" aria-current="page" href="sessions.html">Sessions</a>
         <a class="nav" href="privacy.html">Data & Privacy</a>
         <a class="nav" href="danger.html">Danger Zone</a>
-      </div>
+      </nav>
     </aside>
 
     <section class="main">
       <div class="main-top">
         <h1>Sessions</h1>
-        <a class="btn" href="account.html">Back</a>
+        <a class="btn" href="account.html">Back to account</a>
       </div>
+      <p class="kx-lede">See the session you are using now and sign out everywhere if something looks wrong.</p>
 
-      <div class="page">
+      <div class="page kx-panel">
         <h2>Current Session</h2>
-        <p class="hint">Review active session details and sign out globally.</p>
+        <p class="hint">If you do not recognise this activity, log out all sessions below, then reset your password from Security settings.</p>
 
         <div class="meta-grid">
           <div class="meta"><strong>Signed In As</strong><span id="sessionEmail">-</span></div>
@@ -50,9 +52,10 @@
         </div>
 
         <div class="actions">
-          <button id="logoutAllBtn" class="btn danger" type="button">Logout All Sessions</button>
+          <button id="logoutAllBtn" class="btn danger" type="button" aria-describedby="logoutHelp">Log out all sessions</button>
         </div>
-        <p id="status" class="status"></p>
+        <p id="logoutHelp" class="kx-note">This signs you out on every device, including this one. You will need to sign in again with your password or provider.</p>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
       </div>
     </section>
   </main>
@@ -94,6 +97,7 @@
     });
   </script>
 <script src="../assets/theme.js" defer></script>
+  <script src="../assets/enhance.js" defer></script>
 </body>
 </html>
 
