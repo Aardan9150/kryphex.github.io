@@ -1,1 +1,51 @@
-[{"category":"Pentest","date":"2026-12-10","excerpt":"Attackers rarely start at the front door. Forgotten subdomains, staging environments and old API versions usually offer a quieter way in — enumerate them before someone else does.","readTime":"3 min","title":"Your login page is not your perimeter"},{"category":"Cloud","date":"2026-12-03","excerpt":"One IAM policy with Action:* turns a minor credential leak into full account takeover. Least-privilege is boring, unglamorous — and the highest-value cloud fix most teams can make.","readTime":"4 min","title":"Wildcard permissions: the cloud breach that writes itself"},{"category":"Threat Intel","date":"2026-11-26","excerpt":"A CVSS 9.8 nobody is exploiting can wait behind a CVSS 7.5 being mass-scanned today. EPSS scores help sequence the queue by what attackers are actually doing.","readTime":"3 min","title":"Patch by exploit probability, not just severity"},{"category":"Pentest","date":"2026-11-19","excerpt":"If your domain can be spoofed, your customers can be phished in your name. Three DNS records close most of that hole — our exposure check above shows where you stand.","readTime":"4 min","title":"SPF, DKIM, DMARC: the 30-minute anti-spoofing trio"},{"category":"Cloud","date":"2026-11-12","excerpt":"Identity first, then device, then network segmentation, then continuous verification. Buying a tool before the sequence just gives you expensive shelfware.","readTime":"5 min","title":"Zero-trust is a sequence, not a product"},{"category":"Threat Intel","date":"2026-11-05","excerpt":"A single suspicious IP in a log is a question, not a conclusion. Confidence, asset criticality and spread decide whether to hunt now or watch quietly.","readTime":"3 min","title":"An indicator is not an incident"}]
+[
+  {
+    "category": "AI Security",
+    "date": "2026-12-16",
+    "readTime": "4 min",
+    "title": "Prompt injection is the new SQL injection",
+    "excerpt": "Your AI assistant reads untrusted text and follows instructions in it. Direct and indirect prompt injection turn chatbots and agents into insider threats \u2014 test them like any other input surface."
+  },
+  {
+    "category": "Pentest",
+    "date": "2026-12-10",
+    "excerpt": "Attackers rarely start at the front door. Forgotten subdomains, staging environments and old API versions usually offer a quieter way in \u2014 enumerate them before someone else does.",
+    "readTime": "3 min",
+    "title": "Your login page is not your perimeter"
+  },
+  {
+    "category": "Cloud",
+    "date": "2026-12-03",
+    "excerpt": "One IAM policy with Action:* turns a minor credential leak into full account takeover. Least-privilege is boring, unglamorous \u2014 and the highest-value cloud fix most teams can make.",
+    "readTime": "4 min",
+    "title": "Wildcard permissions: the cloud breach that writes itself"
+  },
+  {
+    "category": "Threat Intel",
+    "date": "2026-11-26",
+    "excerpt": "A CVSS 9.8 nobody is exploiting can wait behind a CVSS 7.5 being mass-scanned today. EPSS scores help sequence the queue by what attackers are actually doing.",
+    "readTime": "3 min",
+    "title": "Patch by exploit probability, not just severity"
+  },
+  {
+    "category": "Pentest",
+    "date": "2026-11-19",
+    "excerpt": "If your domain can be spoofed, your customers can be phished in your name. Three DNS records close most of that hole \u2014 our exposure check above shows where you stand.",
+    "readTime": "4 min",
+    "title": "SPF, DKIM, DMARC: the 30-minute anti-spoofing trio"
+  },
+  {
+    "category": "Cloud",
+    "date": "2026-11-12",
+    "excerpt": "Identity first, then device, then network segmentation, then continuous verification. Buying a tool before the sequence just gives you expensive shelfware.",
+    "readTime": "5 min",
+    "title": "Zero-trust is a sequence, not a product"
+  },
+  {
+    "category": "Threat Intel",
+    "date": "2026-11-05",
+    "excerpt": "A single suspicious IP in a log is a question, not a conclusion. Confidence, asset criticality and spread decide whether to hunt now or watch quietly.",
+    "readTime": "3 min",
+    "title": "An indicator is not an incident"
+  }
+]

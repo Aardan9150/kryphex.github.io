@@ -103,6 +103,7 @@
       ["Penetration testing", "penetration-testing.html", "Services"],
       ["Cloud security", "cloud-security.html", "Services"],
       ["Threat intelligence", "threat-intelligence.html", "Services"],
+      ["AI & LLM security", "ai-security.html", "Services"],
       ["Platform", "platform.html", "Core"], ["Security", "security.html", "Core"],
       ["Resources", "resources.html", "Core"], ["Insights", "insights.html", "Core"],
       ["Case studies", "case-studies.html", "Core"], ["About", "about.html", "Core"],

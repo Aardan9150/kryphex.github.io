@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Kryphex | AI & LLM Security — Prompt Injection Testing</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kryphex tests your AI chatbots, copilots and agents for prompt injection, jailbreaks, data leakage and tool abuse — AI-assisted testing, human-verified findings.">
+  <link rel="canonical" href="https://kryphex.github.io/ai-security.html">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script>try{var t=localStorage.getItem('kryphex-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-kx-theme',t)}catch(e){}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/theme.css">
+  <style>
+    .ai-wrap{max-width:1180px;margin:0 auto;padding:72px 28px 90px}
+    .ai-hero h1{max-width:900px}
+    .ai-hero h1 em{color:var(--kx-brass)}
+    .ai-lede{font-size:19px;line-height:1.7;color:var(--kx-bone-dim);max-width:720px}
+    .ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--kx-line);
+      border:1px solid var(--kx-line);margin:52px 0}
+    .ai-cell{background:var(--kx-panel);padding:30px}
+    .ai-cell .no{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;color:var(--kx-brass)}
+    .ai-cell h3{margin:16px 0 10px}
+    .ai-cell p{margin:0;line-height:1.7;color:var(--kx-bone-dim)}
+    .ai-check{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:start;margin-top:20px}
+    .ai-check label.check{display:flex;gap:12px;align-items:flex-start;padding:15px 0;
+      border-bottom:1px solid var(--kx-line);cursor:pointer;line-height:1.55}
+    .ai-check input{margin-top:4px}
+    .ai-verdict{border:1px solid var(--kx-line-strong);background:var(--kx-panel);padding:32px}
+    .ai-verdict .big{font-family:'Fraunces',serif;font-size:64px;line-height:1}
+    .ai-verdict p{line-height:1.75;color:var(--kx-bone-dim)}
+    .ai-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:1px solid var(--kx-line);
+      padding-top:34px;margin-top:64px}
+    .ai-steps b{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.14em;color:var(--kx-brass)}
+    .ai-steps p{line-height:1.7;color:var(--kx-bone-dim)}
+    @media(max-width:900px){.ai-grid,.ai-steps{grid-template-columns:1fr}.ai-check{grid-template-columns:1fr}}
+  </style>
+</head>
+<body class="elite-ui page-ai-security">
+<header>
+  <h1 style="font-size:0;margin:0"><a href="index.html" style="display:flex;align-items:center">
+    <img src="logo.svg" alt="Kryphex Logo" style="height:28px"></a></h1>
+  <nav id="nav-links">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="ai-security.html" class="active">AI Security</a>
+    <a href="insights.html">Insights</a>
+    <a href="about.html">About</a>
+    <a href="consultation.html">Consultation</a>
+  </nav>
+  <div id="authArea" class="header-auth"></div>
+</header>
+
+<main class="ai-wrap">
+  <section class="ai-hero">
+    <span class="eyebrow">AI &amp; LLM security · OWASP LLM Top 10 aligned</span>
+    <h1>Your chatbot follows instructions. <em>Whose?</em></h1>
+    <p class="ai-lede">Every AI assistant you ship is a new attack surface: prompt injection,
+      jailbreaks, leaked system prompts, poisoned documents, agents talked into abusing
+      their own tools. We test your AI the way an attacker would — AI-assisted for
+      coverage and speed, human-verified so every finding is real.</p>
+    <p style="margin-top:32px;display:flex;gap:14px;flex-wrap:wrap">
+      <a class="btn" href="consultation.html">Test my AI system</a>
+      <a class="btn btn-outline" href="#ai-check">Run the 60-second self-check ↓</a>
+    </p>
+  </section>
+
+  <section class="ai-grid" aria-label="What we test">
+    <article class="ai-cell"><span class="no">/01</span><h3>Direct prompt injection</h3>
+      <p>Can a user override your system instructions, change the assistant’s role,
+        or extract the rules it was told to keep private?</p></article>
+    <article class="ai-cell"><span class="no">/02</span><h3>Indirect injection</h3>
+      <p>Malicious instructions hidden in web pages, PDFs, emails and tickets your
+        AI reads — the attack your users never type themselves.</p></article>
+    <article class="ai-cell"><span class="no">/03</span><h3>Data leakage</h3>
+      <p>System prompts, API keys, other customers’ data, internal documents:
+        we probe what the model can be persuaded to reveal.</p></article>
+    <article class="ai-cell"><span class="no">/04</span><h3>Agent &amp; tool abuse</h3>
+      <p>If your agent can browse, email, query databases or run code, can it be
+        talked into doing so for an attacker? Excessive agency is the risk.</p></article>
+    <article class="ai-cell"><span class="no">/05</span><h3>RAG &amp; knowledge poisoning</h3>
+      <p>Corrupted documents in your retrieval pipeline quietly steering answers.
+        We test ingestion, retrieval and citation integrity.</p></article>
+    <article class="ai-cell"><span class="no">/06</span><h3>Output handling</h3>
+      <p>Model output rendered as HTML, SQL or shell commands downstream.
+        We trace where untrusted text becomes executed code.</p></article>
+  </section>
+
+  <section id="ai-check">
+    <span class="eyebrow">Self-check</span>
+    <h2>How exposed is your AI?</h2>
+    <p class="ai-lede">Tick everything that is true today. The verdict updates as you go —
+      no data leaves your browser.</p>
+    <div class="ai-check">
+      <div id="aiQuestions">
+        <label class="check"><input type="checkbox" data-w="18"> Our AI is reachable by the public or by customers</label>
+        <label class="check"><input type="checkbox" data-w="18"> It can access internal documents, tickets or customer data</label>
+        <label class="check"><input type="checkbox" data-w="16"> It can take actions — send email, call APIs, query databases, browse</label>
+        <label class="check"><input type="checkbox" data-w="14"> It reads untrusted content (web pages, uploads, inbound email)</label>
+        <label class="check"><input type="checkbox" data-w="12"> Nobody has ever adversarially tested it</label>
+        <label class="check"><input type="checkbox" data-w="12"> There is no logging or alerting on suspicious conversations</label>
+        <label class="check"><input type="checkbox" data-w="10"> Model output is shown to users or other systems without review</label>
+      </div>
+      <aside class="ai-verdict" aria-live="polite">
+        <div class="eyebrow">Exposure score</div>
+        <div class="big" id="aiScore">0</div>
+        <p><strong id="aiBand">Tick what applies.</strong></p>
+        <p id="aiAdvice">Most teams discover at least two of these are true — and that
+          combination is exactly what prompt-injection attacks need.</p>
+        <p style="margin-top:22px"><a class="btn" href="consultation.html">Book an AI security test</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="ai-steps" aria-label="How an engagement runs">
+    <div><b>01 — MAP</b><h3>Surface</h3><p>Models, prompts, tools, data flows and trust boundaries, documented.</p></div>
+    <div><b>02 — ATTACK</b><h3>Adversarial testing</h3><p>AI-generated attack variants at scale, directed and verified by a human tester.</p></div>
+    <div><b>03 — PROVE</b><h3>Evidence</h3><p>Reproducible transcripts for every finding — no theoretical risks.</p></div>
+    <div><b>04 — HARDEN</b><h3>Fix &amp; retest</h3><p>Guardrails, privilege limits and output controls, then we attack it again.</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-column">
+      <h4>Kryphex</h4>
+      <p>Penetration testing, cloud security, threat intelligence and AI security —
+        AI-assisted delivery, human-verified findings.</p>
+    </div>
+    <div class="footer-column">
+      <h4>Contact</h4>
+      <p>Email: contact.kryphex@gmail.com</p>
+      <p>Region: Global Operations</p>
+    </div>
+    <div class="footer-column">
+      <h4>Quick Links</h4>
+      <p><a href="services.html">Services</a></p>
+      <p><a href="consultation.html">Consultation</a></p>
+      <p><a href="index.html">Home</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Kryphex. Enterprise Cybersecurity Solutions.</div>
+</footer>
+
+<script>
+(function(){
+  var boxes=document.querySelectorAll('#aiQuestions input[type=checkbox]');
+  function update(){
+    var score=0;
+    boxes.forEach(function(b){ if(b.checked) score+=parseInt(b.dataset.w,10); });
+    document.getElementById('aiScore').textContent=score;
+    var band=document.getElementById('aiBand'), advice=document.getElementById('aiAdvice');
+    if(score===0){band.textContent='Tick what applies.';}
+    else if(score<30){band.textContent='Contained — for now.';
+      advice.textContent='Your blast radius is limited. A focused test now is cheap insurance before the AI gets more access.';}
+    else if(score<60){band.textContent='Meaningfully exposed.';
+      advice.textContent='An attacker has real material to work with. Adversarial testing should happen before your next release, not after an incident.';}
+    else{band.textContent='High exposure. Test before you scale.';
+      advice.textContent='Public reach plus data access plus actions is the exact combination prompt-injection attacks exploit. This needs a proper engagement.';}
+  }
+  boxes.forEach(function(b){b.addEventListener('change',update);});
+  update();
+})();
+</script>
+<script src="assets/theme.js" defer></script>
+</body>
+</html>
