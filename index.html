@@ -4,831 +4,519 @@
   <title>Kryphex | Penetration Testing, Cloud Security & Threat Intelligence</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kryphex helps growing organisations find and fix security gaps with penetration testing, cloud security, threat intelligence and prioritised remediation.">
+  <meta name="description" content="Kryphex helps growing organisations find and fix security gaps with penetration testing, cloud security, threat intelligence and prioritised remediation. Run a live exposure check on your domain.">
   <link rel="canonical" href="https://kryphex.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kryphex">
-  <meta property="og:title" content="Kryphex | Cybersecurity, built for execution">
+  <meta property="og:title" content="Kryphex | Your attack surface, read like a file">
   <meta property="og:description" content="Penetration testing, cloud security and threat intelligence — with findings prioritised by real business risk.">
   <meta property="og:url" content="https://kryphex.github.io/">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#0a1f44">
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<link rel="icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="google-site-verification" content="zIREGXOj7XWCC5O9V-B55IiUwa1EV3SHu__Sqz1rSFY" />
-
+  <meta name="theme-color" content="#111310">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="google-site-verification" content="zIREGXOj7XWCC5O9V-B55IiUwa1EV3SHu__Sqz1rSFY">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #2563eb;
-      --dark: #0f172a;
-      --muted: #64748b;
+    :root{
+      --paper:#edeae1; --paper2:#e3ded0; --ink:#111310; --ink2:#1b1e19;
+      --acid:#c8f04a; --signal:#ff4d00; --line:#111310; --muted:#55584f;
     }
-
-    * { box-sizing: border-box; }
-
-    body {
-      position: relative;
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      background:
-        radial-gradient(1200px 500px at -6% -8%, #dbeafe 0%, transparent 52%),
-        radial-gradient(980px 420px at 108% 4%, #e0e7ff 0%, transparent 48%),
-        linear-gradient(150deg, #f7faff 0%, #eef3fb 52%, #e6edf8 100%);
-      color: var(--dark);
-      overflow-x: hidden;
-      isolation: isolate;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; background:var(--paper); color:var(--ink);
+      font-family:'Archivo',system-ui,sans-serif; overflow-x:hidden;
+      background-image:
+        linear-gradient(rgba(17,19,16,.055) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(17,19,16,.055) 1px,transparent 1px);
+      background-size:56px 56px;
     }
+    ::selection{background:var(--signal);color:#fff}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+    .mono{font-family:'IBM Plex Mono',monospace}
 
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      inset: -18%;
-      z-index: -1;
-      pointer-events: none;
-      filter: blur(68px);
-      opacity: 0.75;
-      transform: translate3d(0, 0, 0);
-      will-change: transform, opacity;
+    /* ticker */
+    .ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;
+      font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+    .ticker-track{display:inline-block;padding:8px 0;animation:tick 38s linear infinite}
+    .ticker b{color:var(--acid);font-weight:600}
+    .ticker .dot{color:var(--signal)}
+    @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* header */
+    header{position:sticky;top:0;z-index:1000;background:var(--paper);
+      border-bottom:2px solid var(--line);display:flex;align-items:center;
+      justify-content:space-between;gap:20px;padding:14px 28px}
+    .wordmark{font-weight:900;font-size:26px;letter-spacing:.14em;text-decoration:none}
+    .wordmark i{color:var(--signal);font-style:normal}
+    nav{display:flex;gap:28px}
+    nav a{text-decoration:none;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;
+      border-bottom:3px solid transparent;padding-bottom:2px}
+    nav a:hover{border-color:var(--signal)}
+    .auth{display:flex;gap:14px;align-items:center}
+    .auth a{text-decoration:none;font-weight:700;font-size:14px}
+    .btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;
+      font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:14px;
+      padding:14px 22px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--signal);
+      transition:transform .12s ease,box-shadow .12s ease;cursor:pointer;font-family:inherit}
+    .btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--signal)}
+    .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--signal)}
+    .btn.small{padding:9px 16px;box-shadow:4px 4px 0 var(--signal)}
+    .btn.ghost{background:transparent;color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+    .btn.acid{background:var(--acid);color:var(--ink)}
+
+    /* hero */
+    .hero{position:relative;max-width:1320px;margin:0 auto;padding:72px 28px 84px;
+      display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:56px;align-items:center}
+    .file-tag{display:inline-block;border:2px solid var(--ink);padding:6px 10px;background:#fff;
+      font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+      box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.2deg)}
+    h1{font-size:clamp(52px,7.4vw,104px);line-height:.94;letter-spacing:-.02em;
+      text-transform:uppercase;font-weight:900;margin:26px 0 0}
+    h1 .hl{background:var(--acid);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+    h1 .out{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+    .lede{font-size:19px;line-height:1.6;color:#2c2f29;max-width:600px;margin:28px 0 0;font-weight:500}
+    .cta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:36px}
+    .cta-note{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+    .cta-note a{font-weight:600;text-decoration-color:var(--signal);text-decoration-thickness:2px}
+    .hero-meta{display:flex;gap:0;margin-top:48px;border:2px solid var(--ink);background:#fff;max-width:640px}
+    .hero-meta div{flex:1;padding:14px 16px}
+    .hero-meta div+div{border-left:2px solid var(--ink)}
+    .hero-meta b{display:block;font-size:22px;font-weight:900}
+    .hero-meta span{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;
+      text-transform:uppercase;color:var(--muted)}
+
+    .dossier{background:#fff;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);
+      transform:rotate(1.4deg);padding:0;position:relative}
+    .dossier::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:26px;
+      transform:translateX(-50%) rotate(-2deg);background:rgba(200,240,74,.75);border:1px solid rgba(17,19,16,.25)}
+    .dossier-head{display:flex;justify-content:space-between;align-items:center;
+      border-bottom:2px solid var(--ink);padding:14px 18px;
+      font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+    .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--signal);
+      margin-right:7px;animation:pulse 1.6s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+    .dossier-body{padding:18px;font-family:'IBM Plex Mono',monospace;font-size:13.5px;line-height:1.9}
+    .dossier-body .k{color:var(--muted)}
+    .term{background:var(--ink);color:#d7e8b8;padding:16px 18px;margin:0 18px 18px;
+      font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.75;min-height:118px}
+    .term .p{color:var(--acid)} .term .w{color:#ffb59d}
+    .caret{display:inline-block;width:8px;height:15px;background:var(--acid);vertical-align:-2px;
+      animation:pulse 1s steps(1) infinite}
+    .stamp{position:absolute;right:16px;bottom:16px;border:3px solid var(--signal);color:var(--signal);
+      font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:13px;
+      padding:5px 10px;transform:rotate(-8deg);background:rgba(255,255,255,.85)}
+
+    /* sections */
+    section.block{border-top:2px solid var(--ink)}
+    .wrap{max-width:1320px;margin:0 auto;padding:76px 28px}
+    .sec-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+    .sec-no{font-family:'IBM Plex Mono',monospace;font-weight:600;background:var(--ink);
+      color:var(--acid);padding:4px 9px;font-size:13px;letter-spacing:.1em}
+    h2{font-size:clamp(34px,4.6vw,58px);line-height:1;text-transform:uppercase;
+      letter-spacing:-.015em;font-weight:900;margin:0}
+    .sec-sub{color:#2c2f29;font-size:17px;line-height:1.6;max-width:720px;margin:10px 0 40px;font-weight:500}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.in{opacity:1;transform:none}
+
+    /* scanner */
+    .dark{background:var(--ink);color:var(--paper)}
+    .dark .sec-sub{color:#c9cbc2}
+    .dark .sec-no{background:var(--acid);color:var(--ink)}
+    .scanner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
+    .scan-form label{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;
+      text-transform:uppercase;color:var(--acid);display:block;margin-bottom:10px}
+    .scan-row{display:flex;gap:14px;flex-wrap:wrap}
+    .scan-row input{flex:1;min-width:220px;background:#fff;border:2px solid #fff;color:var(--ink);
+      font-family:'IBM Plex Mono',monospace;font-size:16px;padding:14px 16px}
+    .scan-row input::placeholder{color:#8a8d82}
+    .scan-fine{font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:1.7;color:#9a9d92;margin-top:16px}
+    .scan-out{background:#0a0c09;border:2px solid #3a3e35;padding:20px;min-height:300px;
+      font-family:'IBM Plex Mono',monospace;font-size:13.5px;line-height:1.85;white-space:pre-wrap;word-break:break-word}
+    .scan-out .ok{color:var(--acid)} .scan-out .warn{color:#ffcf5c} .scan-out .fail{color:#ff7a4d}
+    .scan-out .dim{color:#7d8075}
+    .score-line{display:flex;align-items:center;gap:18px;margin-top:18px;flex-wrap:wrap}
+    .score-num{font-size:56px;font-weight:900;line-height:1}
+    .score-bar{flex:1;min-width:160px;height:16px;border:2px solid var(--paper);position:relative}
+    .score-fill{position:absolute;inset:0;width:0;background:var(--acid);transition:width .8s ease}
+    .score-verdict{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+
+    /* live feed */
+    .feed-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .feed-table{border:2px solid var(--ink);background:#fff}
+    .feed-row{display:grid;grid-template-columns:1.2fr 1fr 1fr .8fr;gap:14px;padding:15px 18px;
+      border-bottom:1.5px solid var(--paper2);align-items:center}
+    .feed-row:last-child{border-bottom:none}
+    .feed-row.head{background:var(--ink);color:var(--paper);font-family:'IBM Plex Mono',monospace;
+      font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+    .feed-row .cve{font-family:'IBM Plex Mono',monospace;font-weight:600}
+    .feed-row .cve a{text-decoration-color:var(--signal);text-decoration-thickness:2px}
+    .epss-bar{display:inline-block;vertical-align:middle;height:10px;background:var(--paper2);position:relative;min-width:90px}
+    .epss-bar i{position:absolute;inset:0;right:auto;background:var(--signal)}
+    .feed-note{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.7}
+
+    /* services index */
+    .svc{border:2px solid var(--ink);background:#fff;margin-bottom:-2px}
+    .svc-btn{width:100%;display:grid;grid-template-columns:76px 1fr auto;gap:18px;align-items:center;
+      background:none;border:none;padding:24px;text-align:left;cursor:pointer;font-family:inherit;color:inherit}
+    .svc-btn:hover{background:var(--paper)}
+    .svc-no{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px}
+    .svc-name{font-size:clamp(24px,3.4vw,40px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
+    .svc-tag{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;
+      text-transform:uppercase;color:var(--muted);margin-top:6px}
+    .svc-x{font-size:30px;font-weight:900;line-height:1;transition:transform .25s ease}
+    .svc.open .svc-x{transform:rotate(45deg)}
+    .svc-panel{max-height:0;overflow:hidden;transition:max-height .35s ease}
+    .svc-panel-in{padding:0 24px 26px 118px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px}
+    .svc-panel p{line-height:1.65;font-size:16px;margin:0;font-weight:500}
+    .svc-panel ul{margin:0;padding:0;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:13.5px;line-height:2}
+    .svc-panel ul li::before{content:"→ ";color:var(--signal);font-weight:600}
+    .svc-panel a.more{font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.05em;
+      text-decoration-color:var(--signal);text-decoration-thickness:3px}
+
+    /* process */
+    .process{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);background:#fff}
+    .step{padding:26px 22px}
+    .step+.step{border-left:2px solid var(--ink)}
+    .step b{font-size:44px;font-weight:900;color:transparent;-webkit-text-stroke:2px var(--ink);display:block;line-height:1}
+    .step h3{text-transform:uppercase;font-size:19px;margin:14px 0 8px;letter-spacing:.02em}
+    .step p{margin:0;line-height:1.6;color:#2c2f29;font-weight:500}
+
+    /* calculator + insights */
+    .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+    .slider-row{margin-bottom:26px}
+    .slider-row label{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;
+      font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+    .slider-row output{font-weight:600;background:var(--ink);color:var(--acid);padding:1px 9px}
+    input[type=range]{width:100%;accent-color:var(--signal);height:28px;cursor:pointer}
+    .verdict{border:2px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink);padding:28px}
+    .verdict .big{font-size:64px;font-weight:900;line-height:1}
+    .verdict .band{display:inline-block;margin:12px 0;padding:5px 12px;font-weight:900;
+      text-transform:uppercase;letter-spacing:.08em;border:2px solid var(--ink)}
+    .verdict p{line-height:1.65;font-weight:500;margin:8px 0 0}
+    .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+    .chip{border:2px solid var(--ink);background:#fff;padding:8px 16px;font-weight:800;
+      text-transform:uppercase;font-size:12.5px;letter-spacing:.06em;cursor:pointer;font-family:inherit}
+    .chip[aria-pressed=true]{background:var(--ink);color:var(--acid)}
+    .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .note{border:2px solid var(--ink);background:#fff;padding:24px;display:flex;flex-direction:column;gap:12px}
+    .note:hover{box-shadow:7px 7px 0 var(--ink);transform:translate(-3px,-3px)}
+    .note{transition:box-shadow .15s ease,transform .15s ease}
+    .note .meta{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+    .note .meta b{color:var(--signal)}
+    .note h3{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.01em}
+    .note p{margin:0;line-height:1.65;color:#2c2f29;font-weight:500}
+
+    /* final cta + footer */
+    .final{background:var(--signal);color:#fff;border-top:2px solid var(--ink)}
+    .final .wrap{display:flex;justify-content:space-between;align-items:center;gap:36px;flex-wrap:wrap}
+    .final h2{color:#fff;max-width:760px}
+    .final p{font-size:17px;line-height:1.6;max-width:620px;font-weight:500;margin:16px 0 0}
+    .final .btn{background:#fff;color:var(--ink);border-color:var(--ink);box-shadow:6px 6px 0 var(--ink);font-size:16px;padding:18px 28px}
+    footer{background:var(--ink);color:var(--paper)}
+    .foot{max-width:1320px;margin:0 auto;padding:56px 28px 34px;display:grid;
+      grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+    .foot .wordmark{color:var(--paper)}
+    .foot p{color:#b9bbb0;line-height:1.65;font-weight:500;max-width:380px}
+    .foot h4{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;
+      text-transform:uppercase;color:var(--acid);margin:0 0 16px}
+    .foot a{display:block;color:var(--paper);text-decoration:none;line-height:2.1;font-weight:600}
+    .foot a:hover{color:var(--acid)}
+    .foot-bottom{border-top:1px solid #33362f;padding:18px 28px;max-width:1320px;margin:0 auto;
+      font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8f9286;
+      display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+    @media(max-width:980px){
+      nav{display:none}
+      .hero{grid-template-columns:1fr;padding-top:48px}
+      .scanner,.calc{grid-template-columns:1fr}
+      .process{grid-template-columns:1fr 1fr}
+      .step:nth-child(3){border-left:none}
+      .step{border-top:2px solid var(--ink)} .step:nth-child(-n+2){border-top:none}
+      .notes{grid-template-columns:1fr}
+      .svc-panel-in{grid-template-columns:1fr;padding-left:24px}
+      .feed-row{grid-template-columns:1.1fr .8fr .8fr}
+      .feed-row .hide-m{display:none}
+      .foot{grid-template-columns:1fr}
+      .hero-meta{flex-direction:column}
+      .hero-meta div+div{border-left:none;border-top:2px solid var(--ink)}
     }
-
-    body::before {
-      background:
-        radial-gradient(circle at 22% 30%, rgba(37, 99, 235, 0.35) 0%, transparent 42%),
-        radial-gradient(circle at 80% 70%, rgba(14, 165, 233, 0.28) 0%, transparent 40%);
-      animation: driftA 16s ease-in-out infinite alternate;
-    }
-
-    body::after {
-      background:
-        radial-gradient(circle at 74% 24%, rgba(99, 102, 241, 0.28) 0%, transparent 42%),
-        radial-gradient(circle at 30% 78%, rgba(59, 130, 246, 0.24) 0%, transparent 44%);
-      animation: driftB 20s ease-in-out infinite alternate;
-    }
-
-    @keyframes driftA {
-      0% { transform: translate3d(-3%, -2%, 0) scale(1); opacity: 0.62; }
-      50% { transform: translate3d(2%, 1%, 0) scale(1.06); opacity: 0.82; }
-      100% { transform: translate3d(4%, -3%, 0) scale(1.02); opacity: 0.68; }
-    }
-
-    @keyframes driftB {
-      0% { transform: translate3d(3%, 2%, 0) scale(1); opacity: 0.55; }
-      50% { transform: translate3d(-2%, -1%, 0) scale(1.08); opacity: 0.78; }
-      100% { transform: translate3d(-4%, 3%, 0) scale(1.03); opacity: 0.6; }
-    }
-
-    /* ===== HEADER ===== */
-
-    .header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 60px;
-      backdrop-filter: blur(20px);
-      background: rgba(255,255,255,0.85);
-      border-bottom: 1px solid rgba(0,0,0,0.05);
-      z-index: 1000;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-    }
-
-    .nav {
-      display: flex;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .nav a {
-      text-decoration: none;
-      color: var(--dark);
-      font-weight: 500;
-      transition: 0.2s ease;
-    }
-
-    .nav a:hover {
-      color: var(--primary);
-    }
-
-    .auth {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-    }
-
-    .login {
-      text-decoration: none;
-      font-weight: 600;
-      color: var(--dark);
-    }
-
-    .signup {
-      background: var(--primary);
-      color: white;
-      padding: 10px 20px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: 0.2s ease;
-    }
-
-    .signup:hover {
-      background: #1e40af;
-    }
-
-    .auth-profile-menu {
-      position: relative;
-    }
-
-    .auth-profile-trigger {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid #dbe6f5;
-      background: #f8fbff;
-      color: var(--dark);
-      border-radius: 12px;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .auth-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      background: #2563eb;
-      color: #fff;
-    }
-
-    .auth-avatar.large {
-      width: 42px;
-      height: 42px;
-      font-size: 14px;
-    }
-
-    .auth-identity {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      line-height: 1.2;
-    }
-
-    .auth-identity strong {
-      font-size: 13px;
-    }
-
-    .auth-identity small {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .auth-dropdown {
-      position: absolute;
-      top: calc(100% + 10px);
-      right: 0;
-      width: min(90vw, 340px);
-      background: #fff;
-      border: 1px solid #dbe6f5;
-      border-radius: 14px;
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
-      padding: 12px;
-      z-index: 2100;
-      display: none;
-    }
-
-    .auth-dropdown.open {
-      display: block;
-    }
-
-    .auth-dropdown-head {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e6edf8;
-    }
-
-    .auth-name {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 700;
-      color: #0b2a66;
-    }
-
-    .auth-sub {
-      margin: 3px 0 0;
-      font-size: 12px;
-      color: #64748b;
-      color: #64748b;
-    }
-
-    .auth-action {
-      width: 100%;
-      display: block;
-      text-align: left;
-      text-decoration: none;
-      border: 1px solid #dbe6f5;
-      background: #f8fbff;
-      color: #0b2a66;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .auth-action.danger {
-      color: #b91c1c;
-      border-color: #f3d1d1;
-      background: #fff6f6;
-    }
-
-    /* ===== HERO ===== */
-
-    .hero {
-      min-height: 86vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 0 80px;
-      background:
-        radial-gradient(780px 320px at 12% 18%, rgba(37,99,235,0.2), transparent 56%),
-        radial-gradient(680px 280px at 94% 70%, rgba(59,130,246,0.16), transparent 58%);
-    }
-
-    .hero h1 {
-      font-size: 64px;
-      max-width: 900px;
-      line-height: 1.1;
-      margin: 0;
-    }
-
-    .hero p {
-      margin-top: 30px;
-      font-size: 20px;
-      color: var(--muted);
-      max-width: 600px;
-    }
-
-    .cta {
-      margin-top: 40px;
-      display: flex;
-      gap: 20px;
-    }
-
-    .btn-primary {
-      padding: 16px 34px;
-      background: var(--primary);
-      border-radius: 10px;
-      color: white;
-      text-decoration: none;
-      font-weight: 600;
-      transition: 0.3s ease;
-      box-shadow: 0 15px 30px rgba(37,99,235,0.3);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-4px);
-    }
-
-    .btn-secondary {
-      padding: 16px 34px;
-      border-radius: 10px;
-      border: 1px solid #ddd;
-      text-decoration: none;
-      font-weight: 600;
-      color: var(--dark);
-      background: rgba(255,255,255,0.72);
-    }
-
-    .overview {
-      padding: 42px 80px 80px;
-    }
-
-    .overview-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      width: min(1200px, 100%);
-      margin: 0 auto;
-    }
-
-    .panel {
-      border: 1px solid #d7e1f3;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.88);
-      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
-      padding: 24px;
-    }
-
-    .panel h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
-      color: #0f2454;
-    }
-
-    .panel p {
-      margin: 0;
-      color: #475569;
-      line-height: 1.6;
-      font-size: 15px;
-    }
-
-    .index-footer {
-      margin-top: 26px;
-      padding: 56px 80px 28px;
-      border-top: 1px solid rgba(129, 161, 220, 0.35);
-      background:
-        radial-gradient(600px 200px at -8% 18%, rgba(116, 157, 232, 0.22), transparent 72%),
-        radial-gradient(560px 180px at 108% 88%, rgba(118, 176, 255, 0.2), transparent 72%),
-        linear-gradient(165deg, #071a41 0%, #0b2b67 56%, #143b87 100%);
-      color: #dbeafe;
-    }
-
-    .index-footer-grid {
-      width: min(1200px, 100%);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .index-footer .col {
-      border: 1px solid rgba(165, 191, 241, 0.24);
-      background: rgba(8, 34, 84, 0.4);
-      border-radius: 16px;
-      padding: 20px;
-    }
-
-    .index-footer h4 {
-      margin: 0 0 10px;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-    }
-
-    .index-footer p,
-    .index-footer a {
-      margin: 0;
-      color: #bfdbfe;
-      text-decoration: none;
-      line-height: 1.7;
-    }
-
-    .index-footer a:hover {
-      color: #ffffff;
-    }
-
-    .index-footer-bottom {
-      width: min(1200px, 100%);
-      margin: 20px auto 0;
-      padding-top: 16px;
-      border-top: 1px solid rgba(164, 193, 244, 0.28);
-      color: #c7d9f9;
-      font-size: 13px;
-    }
-
-    /* ===== MOBILE ===== */
-
-    @media (max-width: 900px) {
-
-      .header {
-        padding: 0 25px;
-      }
-
-      .nav {
-        display: none;
-      }
-
-      .hero {
-        padding: 0 25px;
-      }
-
-      body::before,
-      body::after {
-        filter: blur(48px);
-      }
-
-      .hero h1 {
-        font-size: 38px;
-      }
-
-      .hero p {
-        font-size: 16px;
-      }
-
-      .auth-identity {
-        display: none;
-      }
-
-      .overview {
-        padding: 22px 25px 48px;
-      }
-
-      .overview-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .index-footer {
-        padding: 42px 25px 24px;
-      }
-
-      .index-footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-    }
-
-
-    /* ===== HOMEPAGE CONTENT (2026 refresh) ===== */
-    .hero { padding-top: 140px; padding-bottom: 72px; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
-      padding: 7px 12px; border: 1px solid #bfdbfe; border-radius: 999px;
-      background: rgba(255,255,255,.78); color: #1d4ed8;
-      font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-    }
-    .hero h1 { margin-top: 22px; letter-spacing: -0.035em; text-wrap: balance; }
-    .hero p { line-height: 1.65; max-width: 680px; }
-    .cta { flex-wrap: wrap; align-items: center; }
-    .cta-note { color: var(--muted); font-size: 14px; }
-    .cta-note a { color: #1d4ed8; font-weight: 700; }
-    .trust-row {
-      display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 34px;
-      color: #334155; font-size: 14px; font-weight: 600;
-    }
-    .trust-row span::before { content: "✓"; color: #2563eb; margin-right: 7px; font-weight: 800; }
-    .section-head { width: min(1200px,100%); margin: 0 auto 22px; }
-    .section-head h2 { margin: 0 0 8px; font-size: clamp(30px,4vw,44px); letter-spacing: -.03em; }
-    .section-head p { margin: 0; color: var(--muted); line-height: 1.65; max-width: 720px; }
-    .panel { transition: transform .2s ease, box-shadow .2s ease; }
-    .panel:hover { transform: translateY(-4px); box-shadow: 0 26px 48px rgba(15,23,42,.14); }
-    .panel .kicker { color:#2563eb; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
-    .panel ul { margin: 14px 0 0; padding-left: 18px; color:#475569; line-height:1.65; font-size:15px; }
-    .panel a.more { display:inline-block; margin-top:16px; color:#1d4ed8; font-weight:700; text-decoration:none; }
-    .panel a.more:hover { text-decoration: underline; }
-    .process-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; width:min(1200px,100%); margin:0 auto; }
-    .step-num { font-size:13px; font-weight:800; color:#2563eb; letter-spacing:.08em; }
-    .final-cta {
-      width:min(1200px,calc(100% - 160px)); margin: 8px auto 80px; padding: 42px;
-      border-radius: 24px; color: #fff;
-      background: linear-gradient(135deg,#071a41,#123a86);
-      display:flex; justify-content:space-between; align-items:center; gap:28px; flex-wrap:wrap;
-    }
-    .final-cta h2 { margin:0 0 8px; font-size:clamp(28px,3.5vw,40px); letter-spacing:-.03em; }
-    .final-cta p { margin:0; color:#bfdbfe; line-height:1.65; max-width:640px; }
-    .final-cta .btn-primary { background:#fff; color:#0a1f44; box-shadow:none; white-space:nowrap; }
-    a:focus-visible, button:focus-visible { outline:3px solid rgba(37,99,235,.45); outline-offset:3px; }
-    @media (max-width: 900px) {
-      .hero { padding-top: 118px; padding-bottom: 52px; }
-      .cta a { text-align:center; }
-      .process-grid { grid-template-columns:1fr; }
-      .final-cta { width:calc(100% - 50px); padding:30px 24px; margin-bottom:52px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      body::before, body::after { animation: none; }
-      .panel, .btn-primary { transition: none; }
+    @media(prefers-reduced-motion:reduce){
+      .ticker-track,.live-dot,.caret{animation:none}
+      html{scroll-behavior:auto}
+      .reveal{opacity:1;transform:none;transition:none}
     }
   </style>
 </head>
+<body>
 
-<body class="elite-ui page-index">
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack">
+  <span>Penetration testing <span class="dot">●</span> Cloud security <span class="dot">●</span> Threat intelligence <span class="dot">●</span> <b>Live exposure check below</b> <span class="dot">●</span> Consultation from ₹2,999 <span class="dot">●</span> OWASP-aligned <span class="dot">●</span> Zero-trust architecture <span class="dot">●</span> </span>
+</div></div>
 
-<header class="header">
-  <div class="logo">
-    <a href="index.html" style="display:flex; align-items:center;">
-      <img src="logo.svg" alt="Kryphex Logo" style="height:28px;">
-    </a>
-  </div>
-
-  <div class="nav">
-    <a href="services.html">Services</a>
-    <a href="case-studies.html">Case Studies</a>
-    <a href="about.html">About</a>
+<header>
+  <a class="wordmark" href="index.html">KRYPHEX<i>.</i></a>
+  <nav aria-label="Primary">
+    <a href="#scanner">Exposure check</a>
+    <a href="#services">Services</a>
+    <a href="#feed">Live feed</a>
+    <a href="#notes">Field notes</a>
     <a href="pricing.html">Pricing</a>
-  </div>
-
+  </nav>
   <div class="auth" id="authActions">
-    <a href="auth/login.html" class="login">Login</a>
-    <a href="auth/signup.html" class="signup">Sign Up</a>
+    <a href="auth/login.html">Login</a>
+    <a class="btn small" href="auth/signup.html">Sign up</a>
   </div>
 </header>
 
-
-<section class="hero">
-  <span class="eyebrow">Penetration testing · Cloud security · Threat intelligence</span>
-  <h1>Find the gaps attackers would. Fix them before they do.</h1>
-  <p>
-    Kryphex helps growing organisations uncover real security weaknesses,
-    understand which ones matter most, and close them with a clear,
-    prioritised remediation plan — not just another report.
-  </p>
-
-  <div class="cta">
-    <a href="consultation.html" class="btn-primary" id="requestConsultationBtn">Request a consultation</a>
-    <a href="services.html" class="btn-secondary">Explore services</a>
-    <span class="cta-note">Initial consultation from ₹2,999 · <a href="earlyaccess.html">Join early access</a></span>
-  </div>
-
-  <div class="trust-row" aria-label="How Kryphex works">
-    <span>OWASP-aligned testing</span>
-    <span>Zero-trust architecture</span>
-    <span>Risk-prioritised remediation</span>
-  </div>
-</section>
-
-<section class="overview" aria-labelledby="services-heading">
-  <div class="section-head">
-    <h2 id="services-heading">Security work that leads somewhere</h2>
-    <p>Every engagement is scoped around your systems and business risk, then delivered as findings your team can actually act on.</p>
-  </div>
-  <div class="overview-grid">
-    <article class="panel">
-      <span class="kicker">Offensive security</span>
-      <h3>Penetration Testing</h3>
-      <p>Structured testing of the surfaces attackers reach first.</p>
-      <ul>
-        <li>Web, API and external attack surface</li>
-        <li>Findings scored by likelihood and impact</li>
-        <li>A remediation sequence, not a data dump</li>
-      </ul>
-      <a class="more" href="penetration-testing.html">Explore penetration testing →</a>
-    </article>
-    <article class="panel">
-      <span class="kicker">Cloud governance</span>
-      <h3>Cloud Security</h3>
-      <p>Harden identity, network and data controls before misconfiguration becomes exposure.</p>
-      <ul>
-        <li>AWS, Azure, GCP and hybrid posture</li>
-        <li>Least-privilege and segmentation design</li>
-        <li>A phased zero-trust rollout plan</li>
-      </ul>
-      <a class="more" href="cloud-security.html">Explore cloud security →</a>
-    </article>
-    <article class="panel">
-      <span class="kicker">Threat operations</span>
-      <h3>Threat Intelligence</h3>
-      <p>Turn indicators and telemetry into decisions about what to hunt and fix first.</p>
-      <ul>
-        <li>Indicator classification and triage</li>
-        <li>Incident priority scoring</li>
-        <li>Practical hunt directions for your team</li>
-      </ul>
-      <a class="more" href="threat-intelligence.html">Explore threat intelligence →</a>
-    </article>
-  </div>
-</section>
-
-<section class="overview" aria-labelledby="process-heading" style="padding-top:0">
-  <div class="section-head">
-    <h2 id="process-heading">From assessment to closure</h2>
-    <p>A structured lifecycle, so nothing important gets lost between discovery and remediation.</p>
-  </div>
-  <div class="process-grid">
-    <article class="panel"><span class="step-num">01</span><h3>Assess</h3><p>Map your systems, exposure and current controls.</p></article>
-    <article class="panel"><span class="step-num">02</span><h3>Model</h3><p>Identify realistic attack paths and business impact.</p></article>
-    <article class="panel"><span class="step-num">03</span><h3>Prioritise</h3><p>Rank findings by risk, effort and exploitability.</p></article>
-    <article class="panel"><span class="step-num">04</span><h3>Remediate</h3><p>Fix in sequence, verify closure and keep improving.</p></article>
-  </div>
-</section>
-
-<section class="final-cta" aria-labelledby="cta-heading">
-  <div>
-    <h2 id="cta-heading">Not sure where your biggest risk is?</h2>
-    <p>Start with a structured consultation. We will scope your environment, surface the likely weak points and agree the right first step.</p>
-  </div>
-  <a href="consultation.html" class="btn-primary">Book a consultation</a>
-</section>
-
-<footer class="index-footer">
-  <div class="index-footer-grid">
-    <div class="col">
-      <h4>Kryphex</h4>
-      <p>Penetration testing, cloud security and threat intelligence for growing organisations.</p>
-      <p style="margin-top:10px"><a href="mailto:contact.kryphex@gmail.com">contact.kryphex@gmail.com</a></p>
+<main>
+  <section class="hero">
+    <div>
+      <span class="file-tag">File № KX-001 — Attack surface</span>
+      <h1>Your attack surface, <span class="hl">read like</span> <span class="out">a file.</span></h1>
+      <p class="lede">Attackers don’t guess. They enumerate — your domains, your cloud,
+        your mail records, your forgotten subdomains. Kryphex does the same work first,
+        then hands you the findings ranked by what actually puts the business at risk.</p>
+      <div class="cta-row">
+        <a class="btn" href="consultation.html" id="requestConsultationBtn">Request a consultation</a>
+        <a class="btn ghost" href="#scanner">Run the live check ↓</a>
+      </div>
+      <p class="cta-note" style="margin-top:18px">Initial consultation from ₹2,999 · <a href="earlyaccess.html">Join early access</a></p>
+      <div class="hero-meta">
+        <div><b>03</b><span>Service lines</span></div>
+        <div><b>04</b><span>Step lifecycle</span></div>
+        <div><b>₹2,999</b><span>Consultation from</span></div>
+      </div>
     </div>
-    <div class="col">
-      <h4>Navigation</h4>
-      <p><a href="services.html">Services</a></p>
-      <p><a href="case-studies.html">Case Studies</a></p>
-      <p><a href="about.html">About</a></p>
-      <p><a href="pricing.html">Pricing</a></p>
+
+    <aside class="dossier" aria-label="Live Kryphex status panel">
+      <div class="dossier-head"><span><span class="live-dot"></span>Live panel</span><span id="clockIst">--:--:-- IST</span></div>
+      <div class="dossier-body">
+        <div><span class="k">SUBJECT&nbsp;&nbsp;</span> your organisation</div>
+        <div><span class="k">METHOD&nbsp;&nbsp;&nbsp;</span> enumerate → test → prioritise</div>
+        <div><span class="k">OUTPUT&nbsp;&nbsp;&nbsp;</span> fixes, in order. Not a data dump.</div>
+        <div><span class="k">UTC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> <span id="clockUtc">--:--:--</span></div>
+      </div>
+      <div class="term" id="term" aria-hidden="true"></div>
+      <div class="stamp">Defence-first</div>
+    </aside>
+  </section>
+
+  <section class="block dark" id="scanner">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-no">01</span><h2>Check your exposure. Live.</h2></div>
+      <p class="sec-sub reveal">Type a domain. We query its public DNS records in real time —
+        mail authentication, certificate authority restrictions, nameserver setup —
+        the same first look an attacker takes. No signup, nothing stored.</p>
+      <div class="scanner">
+        <form class="scan-form reveal" id="scanForm">
+          <label for="domainInput">Domain to inspect</label>
+          <div class="scan-row">
+            <input id="domainInput" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+                   placeholder="yourcompany.com" aria-describedby="scanFine">
+            <button class="btn acid" type="submit" id="scanBtn">Inspect →</button>
+          </div>
+          <p class="scan-fine" id="scanFine">Public DNS only, via Cloudflare DNS-over-HTTPS.
+            This is a surface check, not a penetration test — it cannot see inside your
+            applications or cloud accounts. That part needs a proper engagement.</p>
+          <div class="score-line" id="scoreLine" hidden>
+            <span class="score-num" id="scoreNum">--</span>
+            <div class="score-bar"><div class="score-fill" id="scoreFill"></div></div>
+            <span class="score-verdict" id="scoreVerdict"></span>
+          </div>
+        </form>
+        <div class="scan-out reveal" id="scanOut" role="status" aria-live="polite"><span class="dim">$ kryphex inspect --domain _
+Awaiting a domain. Try your own — or a competitor's.</span></div>
+      </div>
     </div>
-    <div class="col">
-      <h4>Engage</h4>
-      <p><a href="consultation.html">Request Consultation</a></p>
-      <p><a href="auth/login.html">Login</a></p>
-      <p><a href="auth/signup.html">Create Account</a></p>
+  </section>
+
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-no">02</span><h2>Three ways in. One way out.</h2></div>
+      <p class="sec-sub reveal">Every engagement ends the same way: a prioritised list of fixes
+        your team can actually ship. Open a file to see what’s inside.</p>
+
+      <div class="svc reveal">
+        <button class="svc-btn" aria-expanded="false">
+          <span class="svc-no">/01</span>
+          <span><span class="svc-name">Penetration Testing</span>
+          <span class="svc-tag" style="display:block">Offensive security · OWASP-aligned</span></span>
+          <span class="svc-x">+</span>
+        </button>
+        <div class="svc-panel"><div class="svc-panel-in">
+          <div><p>We attack the surfaces your customers and attackers both reach — web apps,
+            APIs, external infrastructure — and prove which weaknesses are exploitable,
+            not just theoretically present.</p>
+            <p style="margin-top:16px"><a class="more" href="penetration-testing.html">Open the module →</a></p></div>
+          <ul><li>Web &amp; API testing</li><li>External attack surface</li>
+            <li>Findings scored by likelihood × impact</li><li>Remediation sequence included</li></ul>
+        </div></div>
+      </div>
+
+      <div class="svc reveal">
+        <button class="svc-btn" aria-expanded="false">
+          <span class="svc-no">/02</span>
+          <span><span class="svc-name">Cloud Security</span>
+          <span class="svc-tag" style="display:block">Governance &amp; hardening · Zero-trust</span></span>
+          <span class="svc-x">+</span>
+        </button>
+        <div class="svc-panel"><div class="svc-panel-in">
+          <div><p>Most cloud breaches are configuration, not zero-days: wildcard permissions,
+            public buckets, open management ports. We benchmark your posture and build
+            the phased plan to close it down.</p>
+            <p style="margin-top:16px"><a class="more" href="cloud-security.html">Open the module →</a></p></div>
+          <ul><li>AWS · Azure · GCP · Hybrid</li><li>Identity &amp; least-privilege design</li>
+            <li>Network segmentation</li><li>Zero-trust rollout roadmap</li></ul>
+        </div></div>
+      </div>
+
+      <div class="svc reveal">
+        <button class="svc-btn" aria-expanded="false">
+          <span class="svc-no">/03</span>
+          <span><span class="svc-name">Threat Intelligence</span>
+          <span class="svc-tag" style="display:block">Monitoring &amp; threat ops</span></span>
+          <span class="svc-x">+</span>
+        </button>
+        <div class="svc-panel"><div class="svc-panel-in">
+          <div><p>Indicators are cheap; judgement isn’t. We classify what you’re seeing,
+            score what matters, and tell your team exactly what to hunt first.</p>
+            <p style="margin-top:16px"><a class="more" href="threat-intelligence.html">Open the module →</a></p></div>
+          <ul><li>IOC classification &amp; triage</li><li>Incident priority scoring</li>
+            <li>Hunt query planning</li><li>Exploit-probability tracking</li></ul>
+        </div></div>
+      </div>
+
+      <div style="height:44px"></div>
+      <div class="process reveal">
+        <div class="step"><b>01</b><h3>Assess</h3><p>Map systems, exposure and current controls.</p></div>
+        <div class="step"><b>02</b><h3>Model</h3><p>Trace realistic attack paths to business impact.</p></div>
+        <div class="step"><b>03</b><h3>Prioritise</h3><p>Rank by risk, effort and exploitability.</p></div>
+        <div class="step"><b>04</b><h3>Remediate</h3><p>Fix in sequence, verify closure, repeat.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="feed" style="background:var(--paper2)">
+    <div class="wrap">
+      <div class="feed-head">
+        <div>
+          <div class="sec-head reveal"><span class="sec-no">03</span><h2>Being exploited right now</h2></div>
+          <p class="sec-sub reveal" style="margin-bottom:0">Live exploit-probability scores (EPSS) for the
+            vulnerabilities most likely to be attacked in the next 30 days. If one of these
+            lives in your stack, it jumps the queue.</p>
+        </div>
+        <button class="btn ghost reveal" id="feedRefresh" type="button">↻ Refresh feed</button>
+      </div>
+      <div style="height:36px"></div>
+      <div class="feed-table reveal" id="feedTable" role="status" aria-live="polite">
+        <div class="feed-row head"><span>Vulnerability</span><span>Exploit probability</span><span class="hide-m">Percentile</span><span>Score date</span></div>
+        <div class="feed-row"><span class="mono">Loading live feed…</span><span></span><span class="hide-m"></span><span></span></div>
+      </div>
+      <p class="feed-note">Source: FIRST.org EPSS, fetched live in your browser.
+        EPSS estimates the probability of exploitation in the wild within 30 days —
+        it complements CVSS severity, it doesn’t replace it.</p>
+    </div>
+  </section>
+
+  <section class="block" id="calculator">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-no">04</span><h2>How urgent is that finding?</h2></div>
+      <p class="sec-sub reveal">The same three-factor lens we apply in engagements.
+        Move the sliders — the verdict updates as you think.</p>
+      <div class="calc">
+        <div class="reveal">
+          <div class="slider-row">
+            <label for="likelihood">Likelihood of attack <output id="likelihoodOut">3</output></label>
+            <input type="range" id="likelihood" min="1" max="5" step="1" value="3">
+          </div>
+          <div class="slider-row">
+            <label for="impact">Business impact <output id="impactOut">4</output></label>
+            <input type="range" id="impact" min="1" max="5" step="1" value="4">
+          </div>
+          <div class="slider-row">
+            <label for="exploitability">Ease of exploitation <output id="exploitabilityOut">3</output></label>
+            <input type="range" id="exploitability" min="1" max="5" step="1" value="3">
+          </div>
+          <p class="mono" style="font-size:12.5px;color:var(--muted);line-height:1.7">
+            1 = remote / minor / specialist-only &nbsp;·&nbsp; 5 = actively targeted / existential / one-click</p>
+        </div>
+        <div class="verdict reveal" aria-live="polite">
+          <div class="mono" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Priority score / 125</div>
+          <div class="big" id="riskScore">36</div>
+          <span class="band" id="riskBand">Schedule it</span>
+          <p id="riskAdvice"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="notes" style="background:var(--paper2)">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="sec-no">05</span><h2>Field notes</h2></div>
+      <p class="sec-sub reveal">Short, practical notes from the work — loaded live from our
+        content file, so new entries appear without touching this page.</p>
+      <div class="chips reveal" id="noteChips" role="group" aria-label="Filter field notes">
+        <button class="chip" data-filter="All" aria-pressed="true">All</button>
+        <button class="chip" data-filter="Pentest" aria-pressed="false">Pentest</button>
+        <button class="chip" data-filter="Cloud" aria-pressed="false">Cloud</button>
+        <button class="chip" data-filter="Threat Intel" aria-pressed="false">Threat Intel</button>
+      </div>
+      <div class="notes reveal" id="notesGrid">
+        <article class="note"><p class="mono">Loading field notes…</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div>
+        <h2>Not sure where your biggest risk is?</h2>
+        <p>Start with a structured consultation — from ₹2,999. We scope your environment,
+          surface the likely weak points, and agree the right first move.</p>
+      </div>
+      <a class="btn" href="consultation.html">Book a consultation →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <a class="wordmark" href="index.html">KRYPHEX<i>.</i></a>
+      <p>Penetration testing, cloud security and threat intelligence for growing
+        organisations. Defence-first, evidence-led, built for execution.</p>
+    </div>
+    <div>
+      <h4>Index</h4>
+      <a href="#scanner">Exposure check</a>
+      <a href="services.html">Services</a>
+      <a href="case-studies.html">Case studies</a>
+      <a href="about.html">About</a>
+      <a href="pricing.html">Pricing</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="mailto:contact.kryphex@gmail.com">contact.kryphex@gmail.com</a>
+      <a href="consultation.html">Request consultation</a>
+      <a href="earlyaccess.html">Early access</a>
+      <a href="auth/login.html">Client login</a>
     </div>
   </div>
-  <div class="index-footer-bottom">© 2026 Kryphex. Enterprise Cybersecurity Solutions.</div>
+  <div class="foot-bottom">
+    <span>© <span id="year">2026</span> Kryphex. Enterprise cybersecurity solutions.</span>
+    <span>Global operations · <span id="footClock">--:-- IST</span></span>
+  </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const indexSupabase = supabase.createClient(
-  "https://xvtnnszvfbirixppbdtl.supabase.co",
-  "sb_publishable_pQJ3E0t7j34sImItSqxn6Q_jLBGuasq"
-);
-
-async function handleIndexInstallClick(buttonEl) {
-  if (!buttonEl) return;
-  buttonEl.disabled = true;
-  const original = buttonEl.textContent;
-  buttonEl.textContent = "Opening installer...";
-  try {
-    if (typeof window.kryphexPromptInstall === "function") {
-      const result = await window.kryphexPromptInstall();
-      if (result.ok && result.outcome === "accepted") {
-        buttonEl.textContent = "App Installed";
-        return;
-      }
-      if (result.ok) {
-        buttonEl.textContent = "Install Cancelled";
-        setTimeout(() => {
-          buttonEl.disabled = false;
-          buttonEl.textContent = original;
-        }, 1200);
-        return;
-      }
-    }
-    buttonEl.textContent = "Install Guide";
-    if (typeof window.kryphexShowInstallGuide === "function") {
-      window.kryphexShowInstallGuide();
-    }
-    setTimeout(() => {
-      buttonEl.disabled = false;
-      buttonEl.textContent = original;
-    }, 2200);
-  } catch {
-    buttonEl.textContent = "Install Failed";
-    setTimeout(() => {
-      buttonEl.disabled = false;
-      buttonEl.textContent = original;
-    }, 2200);
-  }
-}
-
-async function syncIndexAuthUI() {
-  const authActions = document.getElementById("authActions");
-  const enterPlatformBtn = document.getElementById("enterPlatformBtn");
-  const requestConsultationBtn = document.getElementById("requestConsultationBtn");
-  const protectedNavLinks = document.querySelectorAll(".protected-nav-link");
-  const { data } = await indexSupabase.auth.getUser();
-  const isLoggedIn = Boolean(data && data.user);
-
-  if (isLoggedIn) {
-    const storageKey = `kryphex_profile_${data.user.id}`;
-    let localProfile = {};
-    try {
-      const raw = localStorage.getItem(storageKey);
-      localProfile = raw ? JSON.parse(raw) : {};
-    } catch {
-      localProfile = {};
-    }
-
-    const remoteMeta = data.user.user_metadata || {};
-    const displayName = (remoteMeta.name || localProfile.name || data.user.email || "User").trim();
-    const baseRole = (remoteMeta.role || localProfile.role || "Security Member").trim();
-    const displayCompany = (remoteMeta.company || localProfile.company || "Kryphex").trim();
-    const initials = (displayName.match(/\b\w/g) || [])
-      .slice(0, 2)
-      .join("")
-      .toUpperCase() || "U";
-
-    let isAdmin = false;
-    const { data: profile } = await indexSupabase
-      .from("profiles")
-      .select("role")
-      .eq("id", data.user.id)
-      .maybeSingle();
-
-    if (profile && profile.role === "admin") {
-      isAdmin = true;
-    }
-    const displayRole = isAdmin ? "Founder/C.E.O" : baseRole;
-
-    authActions.innerHTML = `
-      <div class="auth-profile-menu" id="authProfileMenu">
-        <button class="auth-profile-trigger" id="authProfileTrigger" type="button" aria-label="Open profile menu" aria-expanded="false">
-          <span class="auth-avatar">${initials}</span>
-          <span class="auth-identity">
-            <strong>${displayName}</strong>
-            <small>${displayCompany}</small>
-          </span>
-        </button>
-        <div class="auth-dropdown" id="authDropdown">
-          <div class="auth-dropdown-head">
-            <div class="auth-avatar large">${initials}</div>
-            <div>
-              <p class="auth-name">${displayName}</p>
-              <p class="auth-sub">${displayRole} | ${displayCompany}</p>
-            </div>
-          </div>
-          <a href="profile.html" class="auth-action">View Profile</a>
-          <a href="settings/account.html" class="auth-action">Settings</a>
-          <button class="auth-action" id="installAppBtn" type="button">Install App</button>
-          ${isAdmin ? '<a href="tools/console.html" class="auth-action">Console</a>' : ""}
-          <button class="auth-action danger" id="logoutBtn" type="button">Log Out</button>
-        </div>
-      </div>
-    `;
-
-    const profileMenu = document.getElementById("authProfileMenu");
-    const profileTrigger = document.getElementById("authProfileTrigger");
-    const authDropdown = document.getElementById("authDropdown");
-    const installAppBtn = document.getElementById("installAppBtn");
-    if (profileTrigger && authDropdown) {
-      profileTrigger.addEventListener("click", (event) => {
-        event.stopPropagation();
-        const isOpen = authDropdown.classList.toggle("open");
-        profileTrigger.setAttribute("aria-expanded", String(isOpen));
-      });
-      document.addEventListener("click", (event) => {
-        if (!profileMenu || profileMenu.contains(event.target)) return;
-        authDropdown.classList.remove("open");
-        profileTrigger.setAttribute("aria-expanded", "false");
-      });
-    }
-    const settingsKey = `kryphex_settings_${data.user.id}`;
-    let preferredLanding = "home";
-    try {
-      const rawSettings = localStorage.getItem(settingsKey);
-      const parsed = rawSettings ? JSON.parse(rawSettings) : {};
-      preferredLanding = parsed.defaultLanding || "home";
-    } catch {
-      preferredLanding = "home";
-    }
-
-    const landingMap = {
-      home: "home.html",
-      services: "services.html",
-      tools: "tools/",
-      consultation: "consultation.html"
-    };
-
-    if (enterPlatformBtn) enterPlatformBtn.href = landingMap[preferredLanding] || "home.html";
-    requestConsultationBtn.href = "consultation.html";
-
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      await indexSupabase.auth.signOut();
-      location.reload();
-    });
-
-    if (installAppBtn) {
-      installAppBtn.addEventListener("click", async () => {
-        await handleIndexInstallClick(installAppBtn);
-      });
-    }
-
-    protectedNavLinks.forEach((link) => {
-      link.href = link.dataset.protectedHref;
-    });
-    return;
-  }
-
-  authActions.innerHTML = `
-    <a href="auth/login.html" class="login">Login</a>
-    <a href="auth/signup.html" class="signup">Sign Up</a>
-  `;
-  if (enterPlatformBtn) enterPlatformBtn.href = "auth/login.html";
-  requestConsultationBtn.href = "auth/login.html?redirect=consultation.html";
-  protectedNavLinks.forEach((link) => {
-    link.href = `auth/login.html?redirect=${encodeURIComponent(link.dataset.protectedHref)}`;
-  });
-}
-
-syncIndexAuthUI();
-</script>
+<script src="js/home-dynamic.js"></script>
 <script src="js/pwa.js"></script>
-
 </body>
 </html>
-
-
-
-
-
-
-
