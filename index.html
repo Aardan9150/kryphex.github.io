@@ -1,19 +1,24 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Kryphex | Enterprise Cybersecurity</title>
+  <title>Kryphex | Penetration Testing, Cloud Security & Threat Intelligence</title>
   <meta charset="UTF-8">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#1d4ed8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kryphex helps growing organisations find and fix security gaps with penetration testing, cloud security, threat intelligence and prioritised remediation.">
+  <link rel="canonical" href="https://kryphex.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kryphex">
+  <meta property="og:title" content="Kryphex | Cybersecurity, built for execution">
+  <meta property="og:description" content="Penetration testing, cloud security and threat intelligence — with findings prioritised by real business risk.">
+  <meta property="og:url" content="https://kryphex.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#0a1f44">
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-
-
 <meta name="google-site-verification" content="zIREGXOj7XWCC5O9V-B55IiUwa1EV3SHu__Sqz1rSFY" />
 
   <style>
@@ -455,10 +460,58 @@
 
     }
 
+
+    /* ===== HOMEPAGE CONTENT (2026 refresh) ===== */
+    .hero { padding-top: 140px; padding-bottom: 72px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+      padding: 7px 12px; border: 1px solid #bfdbfe; border-radius: 999px;
+      background: rgba(255,255,255,.78); color: #1d4ed8;
+      font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    }
+    .hero h1 { margin-top: 22px; letter-spacing: -0.035em; text-wrap: balance; }
+    .hero p { line-height: 1.65; max-width: 680px; }
+    .cta { flex-wrap: wrap; align-items: center; }
+    .cta-note { color: var(--muted); font-size: 14px; }
+    .cta-note a { color: #1d4ed8; font-weight: 700; }
+    .trust-row {
+      display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 34px;
+      color: #334155; font-size: 14px; font-weight: 600;
+    }
+    .trust-row span::before { content: "✓"; color: #2563eb; margin-right: 7px; font-weight: 800; }
+    .section-head { width: min(1200px,100%); margin: 0 auto 22px; }
+    .section-head h2 { margin: 0 0 8px; font-size: clamp(30px,4vw,44px); letter-spacing: -.03em; }
+    .section-head p { margin: 0; color: var(--muted); line-height: 1.65; max-width: 720px; }
+    .panel { transition: transform .2s ease, box-shadow .2s ease; }
+    .panel:hover { transform: translateY(-4px); box-shadow: 0 26px 48px rgba(15,23,42,.14); }
+    .panel .kicker { color:#2563eb; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .panel ul { margin: 14px 0 0; padding-left: 18px; color:#475569; line-height:1.65; font-size:15px; }
+    .panel a.more { display:inline-block; margin-top:16px; color:#1d4ed8; font-weight:700; text-decoration:none; }
+    .panel a.more:hover { text-decoration: underline; }
+    .process-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; width:min(1200px,100%); margin:0 auto; }
+    .step-num { font-size:13px; font-weight:800; color:#2563eb; letter-spacing:.08em; }
+    .final-cta {
+      width:min(1200px,calc(100% - 160px)); margin: 8px auto 80px; padding: 42px;
+      border-radius: 24px; color: #fff;
+      background: linear-gradient(135deg,#071a41,#123a86);
+      display:flex; justify-content:space-between; align-items:center; gap:28px; flex-wrap:wrap;
+    }
+    .final-cta h2 { margin:0 0 8px; font-size:clamp(28px,3.5vw,40px); letter-spacing:-.03em; }
+    .final-cta p { margin:0; color:#bfdbfe; line-height:1.65; max-width:640px; }
+    .final-cta .btn-primary { background:#fff; color:#0a1f44; box-shadow:none; white-space:nowrap; }
+    a:focus-visible, button:focus-visible { outline:3px solid rgba(37,99,235,.45); outline-offset:3px; }
+    @media (max-width: 900px) {
+      .hero { padding-top: 118px; padding-bottom: 52px; }
+      .cta a { text-align:center; }
+      .process-grid { grid-template-columns:1fr; }
+      .final-cta { width:calc(100% - 50px); padding:30px 24px; margin-bottom:52px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body::before, body::after { animation: none; }
+      .panel, .btn-primary { transition: none; }
+    }
   </style>
 </head>
-
-<meta name="google-site-verification" content="zIREGXOj7XWCC5O9V-B55IiUwa1EV3SHu__Sqz1rSFY" />
 
 <body class="elite-ui page-index">
 
@@ -470,10 +523,10 @@
   </div>
 
   <div class="nav">
-    <a href="platform.html" data-protected-href="platform.html" class="protected-nav-link">Platform</a>
-    <a href="security.html" data-protected-href="security.html" class="protected-nav-link">Security</a>
-    <a href="resources.html" data-protected-href="resources.html" class="protected-nav-link">Resources</a>
-    <a href="pricing.html" data-protected-href="pricing.html" class="protected-nav-link">Pricing</a>
+    <a href="services.html">Services</a>
+    <a href="case-studies.html">Case Studies</a>
+    <a href="about.html">About</a>
+    <a href="pricing.html">Pricing</a>
   </div>
 
   <div class="auth" id="authActions">
@@ -484,47 +537,102 @@
 
 
 <section class="hero">
-  <h1>Enterprise-Grade Cybersecurity Infrastructure.</h1>
+  <span class="eyebrow">Penetration testing · Cloud security · Threat intelligence</span>
+  <h1>Find the gaps attackers would. Fix them before they do.</h1>
   <p>
-    Threat intelligence, penetration testing, and zero-trust architecture
-    built for high-growth organizations.
+    Kryphex helps growing organisations uncover real security weaknesses,
+    understand which ones matter most, and close them with a clear,
+    prioritised remediation plan — not just another report.
   </p>
 
-<div class="cta">
-  <a href="consultation.html" class="btn-primary" id="requestConsultationBtn">Request Consultation</a>
-  <a href="auth/login.html" class="btn-secondary" id="enterPlatformBtn">Enter Platform</a>
-  <a href="earlyaccess.html" class="btn-primary">Early Access →</a>
-</div>
+  <div class="cta">
+    <a href="consultation.html" class="btn-primary" id="requestConsultationBtn">Request a consultation</a>
+    <a href="services.html" class="btn-secondary">Explore services</a>
+    <span class="cta-note">Initial consultation from ₹2,999 · <a href="earlyaccess.html">Join early access</a></span>
+  </div>
+
+  <div class="trust-row" aria-label="How Kryphex works">
+    <span>OWASP-aligned testing</span>
+    <span>Zero-trust architecture</span>
+    <span>Risk-prioritised remediation</span>
+  </div>
 </section>
 
-<section class="overview">
+<section class="overview" aria-labelledby="services-heading">
+  <div class="section-head">
+    <h2 id="services-heading">Security work that leads somewhere</h2>
+    <p>Every engagement is scoped around your systems and business risk, then delivered as findings your team can actually act on.</p>
+  </div>
   <div class="overview-grid">
     <article class="panel">
-      <h3>Platform Command Layer</h3>
-      <p>Centralized consultation, tools, and security workflow visibility in one operational interface.</p>
+      <span class="kicker">Offensive security</span>
+      <h3>Penetration Testing</h3>
+      <p>Structured testing of the surfaces attackers reach first.</p>
+      <ul>
+        <li>Web, API and external attack surface</li>
+        <li>Findings scored by likelihood and impact</li>
+        <li>A remediation sequence, not a data dump</li>
+      </ul>
+      <a class="more" href="penetration-testing.html">Explore penetration testing →</a>
     </article>
     <article class="panel">
-      <h3>Threat-Ready Delivery</h3>
-      <p>From pentest to cloud posture and intelligence, each engagement is built for measurable outcomes.</p>
+      <span class="kicker">Cloud governance</span>
+      <h3>Cloud Security</h3>
+      <p>Harden identity, network and data controls before misconfiguration becomes exposure.</p>
+      <ul>
+        <li>AWS, Azure, GCP and hybrid posture</li>
+        <li>Least-privilege and segmentation design</li>
+        <li>A phased zero-trust rollout plan</li>
+      </ul>
+      <a class="more" href="cloud-security.html">Explore cloud security →</a>
     </article>
     <article class="panel">
-      <h3>Built for Execution</h3>
-      <p>Actionable reports, prioritized remediation, and continuous tracking aligned to enterprise teams.</p>
+      <span class="kicker">Threat operations</span>
+      <h3>Threat Intelligence</h3>
+      <p>Turn indicators and telemetry into decisions about what to hunt and fix first.</p>
+      <ul>
+        <li>Indicator classification and triage</li>
+        <li>Incident priority scoring</li>
+        <li>Practical hunt directions for your team</li>
+      </ul>
+      <a class="more" href="threat-intelligence.html">Explore threat intelligence →</a>
     </article>
   </div>
+</section>
+
+<section class="overview" aria-labelledby="process-heading" style="padding-top:0">
+  <div class="section-head">
+    <h2 id="process-heading">From assessment to closure</h2>
+    <p>A structured lifecycle, so nothing important gets lost between discovery and remediation.</p>
+  </div>
+  <div class="process-grid">
+    <article class="panel"><span class="step-num">01</span><h3>Assess</h3><p>Map your systems, exposure and current controls.</p></article>
+    <article class="panel"><span class="step-num">02</span><h3>Model</h3><p>Identify realistic attack paths and business impact.</p></article>
+    <article class="panel"><span class="step-num">03</span><h3>Prioritise</h3><p>Rank findings by risk, effort and exploitability.</p></article>
+    <article class="panel"><span class="step-num">04</span><h3>Remediate</h3><p>Fix in sequence, verify closure and keep improving.</p></article>
+  </div>
+</section>
+
+<section class="final-cta" aria-labelledby="cta-heading">
+  <div>
+    <h2 id="cta-heading">Not sure where your biggest risk is?</h2>
+    <p>Start with a structured consultation. We will scope your environment, surface the likely weak points and agree the right first step.</p>
+  </div>
+  <a href="consultation.html" class="btn-primary">Book a consultation</a>
 </section>
 
 <footer class="index-footer">
   <div class="index-footer-grid">
     <div class="col">
       <h4>Kryphex</h4>
-      <p>Enterprise-focused cybersecurity operations and architecture strategy.</p>
+      <p>Penetration testing, cloud security and threat intelligence for growing organisations.</p>
+      <p style="margin-top:10px"><a href="mailto:contact.kryphex@gmail.com">contact.kryphex@gmail.com</a></p>
     </div>
     <div class="col">
       <h4>Navigation</h4>
-      <p><a href="platform.html">Platform</a></p>
-      <p><a href="security.html">Security</a></p>
-      <p><a href="resources.html">Resources</a></p>
+      <p><a href="services.html">Services</a></p>
+      <p><a href="case-studies.html">Case Studies</a></p>
+      <p><a href="about.html">About</a></p>
       <p><a href="pricing.html">Pricing</a></p>
     </div>
     <div class="col">
@@ -680,7 +788,7 @@ async function syncIndexAuthUI() {
       consultation: "consultation.html"
     };
 
-    enterPlatformBtn.href = landingMap[preferredLanding] || "home.html";
+    if (enterPlatformBtn) enterPlatformBtn.href = landingMap[preferredLanding] || "home.html";
     requestConsultationBtn.href = "consultation.html";
 
     document.getElementById("logoutBtn").addEventListener("click", async () => {
@@ -704,7 +812,7 @@ async function syncIndexAuthUI() {
     <a href="auth/login.html" class="login">Login</a>
     <a href="auth/signup.html" class="signup">Sign Up</a>
   `;
-  enterPlatformBtn.href = "auth/login.html";
+  if (enterPlatformBtn) enterPlatformBtn.href = "auth/login.html";
   requestConsultationBtn.href = "auth/login.html?redirect=consultation.html";
   protectedNavLinks.forEach((link) => {
     link.href = `auth/login.html?redirect=${encodeURIComponent(link.dataset.protectedHref)}`;
