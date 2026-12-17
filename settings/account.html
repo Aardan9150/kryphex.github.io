@@ -1,6 +1,10 @@
 ﻿<!DOCTYPE html>
-<html>
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Settings | Account</title><link rel="stylesheet" href="common.css"></head>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Settings | Account</title><link rel="stylesheet" href="common.css">  <meta name="description" content="Settings | Account — Kryphex cybersecurity: penetration testing, cloud security and threat intelligence.">
+  <meta name="theme-color" content="#0b100e">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,480..640;1,9..144,480..640&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/theme.css">
+</head>
 <body>
 <main class="shell">
 <aside class="side"><div class="acct"><div id="settingsAvatar" class="av">U</div><div><strong id="settingsName">User</strong><span>Personal account</span></div></div><div class="grp"><div class="gtitle">Settings</div><a class="nav active" href="account.html">Account</a><a class="nav" href="appearance.html">Appearance</a><a class="nav" href="accessibility.html">Accessibility</a><a class="nav" href="notifications.html">Notifications</a><a class="nav" href="security.html">Security</a><a class="nav" href="sessions.html">Sessions</a><a class="nav" href="privacy.html">Data & Privacy</a><a class="nav" href="danger.html">Danger Zone</a></div></aside>
@@ -8,6 +12,7 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/auth.js"></script><script src="common.js"></script>
 <script>document.addEventListener('DOMContentLoaded',async()=>{const u=await requireSettingsUser();if(!u)return;accountEmail.textContent=u.email||'-';const k=settingsKey(u.id);const s=JSON.parse(localStorage.getItem(k)||'{}');language.value=s.language||'en';timezone.value=s.timezone||Intl.DateTimeFormat().resolvedOptions().timeZone||'';dateFormat.value=s.dateFormat||'dd-mm-yyyy';timeFormat.value=s.timeFormat||'12h';saveBtn.onclick=()=>{localStorage.setItem(k,JSON.stringify({...s,language:language.value,timezone:timezone.value.trim(),dateFormat:dateFormat.value,timeFormat:timeFormat.value}));applyStoredUserSettings(u);setSettingsStatus('Account settings saved.');};});</script>
+<script src="../assets/theme.js" defer></script>
 </body></html>
 
 
